@@ -146,7 +146,7 @@ func catch_fish() -> void:
 	var fish: FishData = FishCatalog.get_random_fish()
 	
 	var fish_weight := randf_range(fish.min_weight_kg, fish.max_weight_kg)
-	var caught_fish := CaughtFish.new(fish.display_name, fish_weight, fish.icon)
+	var caught_fish := CaughtFish.new(fish, fish_weight)
 	var was_added := fishing_inventory.add_fish(caught_fish)
 	if was_added:
 		show_catch_message(caught_fish.species_name, caught_fish.weight)

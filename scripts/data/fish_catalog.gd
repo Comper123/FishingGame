@@ -17,3 +17,10 @@ const FISH_TYPES: Array[FishData] = [
 
 static func get_random_fish() -> FishData:
 	return FISH_TYPES.pick_random()
+
+
+static func get_fish_by_id(fish_id: StringName) -> FishData:
+	for fish in FISH_TYPES:
+		if fish.id == fish_id:
+			return fish
+	return null
