@@ -1,0 +1,183 @@
+[gd_scene load_steps=15 format=3]
+
+[ext_resource type="Script" path="res://scripts/maps/river_terrain.gd" id="1_terrain"]
+[ext_resource type="Script" path="res://scripts/water_area.gd" id="2_water"]
+[ext_resource type="PackedScene" path="res://scenes/environment/tree.tscn" id="3_tree"]
+[ext_resource type="PackedScene" path="res://scenes/environment/rock.tscn" id="4_rock"]
+[ext_resource type="PackedScene" path="res://scenes/environment/wooden_bridge.tscn" id="5_bridge"]
+
+[sub_resource type="Environment" id="Environment_river"]
+background_mode = 1
+background_color = Color(0.43, 0.59, 0.68, 1)
+ambient_light_source = 3
+ambient_light_color = Color(0.62, 0.69, 0.7, 1)
+ambient_light_energy = 0.58
+fog_enabled = true
+fog_light_color = Color(0.55, 0.64, 0.66, 1)
+fog_light_energy = 0.7
+fog_density = 0.004
+fog_sky_affect = 0.55
+
+[sub_resource type="StandardMaterial3D" id="Material_terrain"]
+albedo_color = Color(0.18, 0.31, 0.14, 1)
+roughness = 0.96
+cull_mode = 2
+
+[sub_resource type="Shader" id="Shader_river"]
+code = "shader_type spatial;\nrender_mode blend_mix, depth_prepass_alpha, cull_disabled;\n\nuniform vec4 water_color : source_color = vec4(0.045, 0.24, 0.29, 0.82);\nuniform float wave_height = 0.045;\nvarying vec3 world_position;\n\nvoid vertex() {\n\tworld_position = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;\n\tVERTEX.y += sin(world_position.z * 0.42 + TIME * 1.2) * wave_height;\n\tVERTEX.y += cos(world_position.x * 0.3 + TIME * 0.8) * wave_height * 0.5;\n}\n\nvoid fragment() {\n\tfloat flow = sin(world_position.z * 0.22 + TIME * 1.4) * 0.035;\n\tALBEDO = water_color.rgb + flow;\n\tROUGHNESS = 0.16;\n\tSPECULAR = 0.85;\n\tALPHA = water_color.a;\n}\n"
+
+[sub_resource type="ShaderMaterial" id="Material_water"]
+render_priority = 1
+shader = SubResource("Shader_river")
+
+[sub_resource type="BoxShape3D" id="Shape_water_segment"]
+size = Vector3(32, 3.2, 22)
+
+[sub_resource type="BoxShape3D" id="Shape_safety_bank"]
+size = Vector3(50, 3, 120)
+
+[node name="River01" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_river")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-48, -32, 0)
+light_color = Color(1, 0.91, 0.8, 1)
+light_energy = 1.05
+shadow_enabled = true
+directional_shadow_max_distance = 150.0
+
+[node name="RiverTerrain" type="Node3D" parent="."]
+script = ExtResource("1_terrain")
+terrain_material = SubResource("Material_terrain")
+water_material = SubResource("Material_water")
+
+[node name="TerrainMesh" type="MeshInstance3D" parent="RiverTerrain"]
+
+[node name="TerrainBody" type="StaticBody3D" parent="RiverTerrain"]
+collision_layer = 1
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RiverTerrain/TerrainBody"]
+
+[node name="SafetyLeft" type="CollisionShape3D" parent="RiverTerrain/TerrainBody"]
+position = Vector3(-55, -1.25, 0)
+shape = SubResource("Shape_safety_bank")
+
+[node name="SafetyRight" type="CollisionShape3D" parent="RiverTerrain/TerrainBody"]
+position = Vector3(55, -1.25, 0)
+shape = SubResource("Shape_safety_bank")
+
+[node name="WaterMesh" type="MeshInstance3D" parent="RiverTerrain"]
+cast_shadow = 0
+
+[node name="WaterArea" type="Area3D" parent="."]
+position = Vector3(0, -1.5, 0)
+collision_layer = 8
+collision_mask = 4
+script = ExtResource("2_water")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WaterArea"]
+position = Vector3(-15, 0, -51)
+shape = SubResource("Shape_water_segment")
+
+[node name="Segment02" type="CollisionShape3D" parent="WaterArea"]
+position = Vector3(-16, 0, -34)
+shape = SubResource("Shape_water_segment")
+
+[node name="Segment03" type="CollisionShape3D" parent="WaterArea"]
+position = Vector3(-11, 0, -17)
+shape = SubResource("Shape_water_segment")
+
+[node name="Segment04" type="CollisionShape3D" parent="WaterArea"]
+position = Vector3(0, 0, 0)
+shape = SubResource("Shape_water_segment")
+
+[node name="Segment05" type="CollisionShape3D" parent="WaterArea"]
+position = Vector3(11, 0, 17)
+shape = SubResource("Shape_water_segment")
+
+[node name="Segment06" type="CollisionShape3D" parent="WaterArea"]
+position = Vector3(16, 0, 34)
+shape = SubResource("Shape_water_segment")
+
+[node name="Segment07" type="CollisionShape3D" parent="WaterArea"]
+position = Vector3(15, 0, 51)
+shape = SubResource("Shape_water_segment")
+
+[node name="Bridges" type="Node3D" parent="."]
+
+[node name="SouthBridge" parent="Bridges" instance=ExtResource("5_bridge")]
+position = Vector3(-16, 0.65, -34)
+rotation = Vector3(0, -0.42, 0)
+
+[node name="CentralBridge" parent="Bridges" instance=ExtResource("5_bridge")]
+position = Vector3(0, 0.65, 0)
+scale = Vector3(1.15, 1, 1.1)
+
+[node name="NorthBridge" parent="Bridges" instance=ExtResource("5_bridge")]
+position = Vector3(16, 0.65, 36)
+rotation = Vector3(0, -0.4, 0)
+
+[node name="Trees" type="Node3D" parent="."]
+
+[node name="Tree01" parent="Trees" instance=ExtResource("3_tree")]
+position = Vector3(-64, 0.6, -48)
+scale = Vector3(1.25, 1.25, 1.25)
+[node name="Tree02" parent="Trees" instance=ExtResource("3_tree")]
+position = Vector3(-49, 0.4, -37)
+[node name="Tree03" parent="Trees" instance=ExtResource("3_tree")]
+position = Vector3(-66, 0.5, -18)
+scale = Vector3(0.9, 0.9, 0.9)
+[node name="Tree04" parent="Trees" instance=ExtResource("3_tree")]
+position = Vector3(-45, 0.5, -4)
+scale = Vector3(1.2, 1.2, 1.2)
+[node name="Tree05" parent="Trees" instance=ExtResource("3_tree")]
+position = Vector3(-62, 0.5, 18)
+[node name="Tree06" parent="Trees" instance=ExtResource("3_tree")]
+position = Vector3(-42, 0.4, 35)
+scale = Vector3(1.15, 1.15, 1.15)
+[node name="Tree07" parent="Trees" instance=ExtResource("3_tree")]
+position = Vector3(-65, 0.6, 51)
+[node name="Tree08" parent="Trees" instance=ExtResource("3_tree")]
+position = Vector3(62, 0.5, -50)
+scale = Vector3(1.2, 1.2, 1.2)
+[node name="Tree09" parent="Trees" instance=ExtResource("3_tree")]
+position = Vector3(44, 0.4, -38)
+[node name="Tree10" parent="Trees" instance=ExtResource("3_tree")]
+position = Vector3(67, 0.5, -18)
+[node name="Tree11" parent="Trees" instance=ExtResource("3_tree")]
+position = Vector3(48, 0.5, -2)
+scale = Vector3(1.3, 1.3, 1.3)
+[node name="Tree12" parent="Trees" instance=ExtResource("3_tree")]
+position = Vector3(64, 0.5, 18)
+[node name="Tree13" parent="Trees" instance=ExtResource("3_tree")]
+position = Vector3(45, 0.4, 34)
+scale = Vector3(0.9, 0.9, 0.9)
+[node name="Tree14" parent="Trees" instance=ExtResource("3_tree")]
+position = Vector3(66, 0.6, 50)
+scale = Vector3(1.2, 1.2, 1.2)
+
+[node name="Rocks" type="Node3D" parent="."]
+
+[node name="Rock01" parent="Rocks" instance=ExtResource("4_rock")]
+position = Vector3(-29, 0, -48)
+scale = Vector3(1.4, 1.1, 1.2)
+[node name="Rock02" parent="Rocks" instance=ExtResource("4_rock")]
+position = Vector3(-24, -0.1, -12)
+[node name="Rock03" parent="Rocks" instance=ExtResource("4_rock")]
+position = Vector3(-18, -0.1, 21)
+scale = Vector3(0.8, 0.7, 1.1)
+[node name="Rock04" parent="Rocks" instance=ExtResource("4_rock")]
+position = Vector3(27, -0.1, -28)
+scale = Vector3(1.2, 0.9, 1.4)
+[node name="Rock05" parent="Rocks" instance=ExtResource("4_rock")]
+position = Vector3(30, 0, 9)
+[node name="Rock06" parent="Rocks" instance=ExtResource("4_rock")]
+position = Vector3(34, -0.1, 48)
+scale = Vector3(1.5, 1, 1.2)
+
+[node name="PlayerSpawn" type="Marker3D" parent="."]
+position = Vector3(-55, 4, 52)
+rotation_degrees = Vector3(0, 35, 0)

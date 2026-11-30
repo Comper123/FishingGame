@@ -20,6 +20,7 @@ extends CharacterBody3D
 @onready var fishing_inventory: FishingInventory = $FishingInventory
 @onready var inventory_ui: InventoryUI = ($HUD/InventoryPanel)
 @onready var tension_bar: ProgressBar = ($HUD/TensionBar)
+@onready var pause_menu: PauseMenu = $HUD/PauseMenu
 
 
 var current_bobber: Bobber = null     # Текущий поплавок
@@ -49,6 +50,15 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_cancel"):
+		# InventoryUI handles Esc itself while the keepnet is open.
+		if inventory_ui.visible:
+			return
+		if not pause_menu.visible:
+			pause_menu.open_menu()
+			get_viewport().set_input_as_handled()
+		return
+
 	if is_gameplay_blocked:
 		return
 	if (event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED):
@@ -57,9 +67,6 @@ func _unhandled_input(event: InputEvent) -> void:
 		
 		camera_pivot.rotation.x = clampf(camera_pivot.rotation.x, deg_to_rad(-60.0), deg_to_rad(45.0))
 		
-	if event.is_action_pressed("ui_cancel"):
-		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	
 	if (event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed):
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	

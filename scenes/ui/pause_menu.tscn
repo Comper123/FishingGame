@@ -1,0 +1,187 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/pause_menu.gd" id="1_script"]
+[ext_resource type="Theme" path="res://assets/ui/graphite_theme.tres" id="2_theme"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_menu_panel"]
+bg_color = Color(0.11, 0.12, 0.13, 0.98)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.24, 0.26, 0.28, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[node name="PauseMenu" type="Control"]
+process_mode = 3
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_script")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+color = Color(0.035, 0.04, 0.045, 0.93)
+
+[node name="SafeArea" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 56
+theme_override_constants/margin_top = 48
+theme_override_constants/margin_right = 56
+theme_override_constants/margin_bottom = 48
+
+[node name="MainLayout" type="HBoxContainer" parent="SafeArea"]
+layout_mode = 2
+theme_override_constants/separation = 48
+
+[node name="Brand" type="VBoxContainer" parent="SafeArea/MainLayout"]
+custom_minimum_size = Vector2(340, 0)
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="GameTitle" type="Label" parent="SafeArea/MainLayout/Brand"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.93, 0.94, 0.95, 1)
+theme_override_font_sizes/font_size = 36
+text = "ТИХАЯ ВОДА"
+
+[node name="PauseLabel" type="Label" parent="SafeArea/MainLayout/Brand"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.48, 0.58, 0.56, 1)
+theme_override_font_sizes/font_size = 17
+text = "ИГРА ПРИОСТАНОВЛЕНА"
+
+[node name="Spacer" type="Control" parent="SafeArea/MainLayout/Brand"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Hint" type="Label" parent="SafeArea/MainLayout/Brand"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.48, 0.5, 0.52, 1)
+theme_override_font_sizes/font_size = 14
+text = "Esc — продолжить игру"
+
+[node name="MenuPanel" type="PanelContainer" parent="SafeArea/MainLayout"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBox_menu_panel")
+
+[node name="ContentMargin" type="MarginContainer" parent="SafeArea/MainLayout/MenuPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 44
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 44
+theme_override_constants/margin_bottom = 40
+
+[node name="Pages" type="TabContainer" parent="SafeArea/MainLayout/MenuPanel/ContentMargin"]
+layout_mode = 2
+tabs_visible = false
+
+[node name="MainPage" type="VBoxContainer" parent="SafeArea/MainLayout/MenuPanel/ContentMargin/Pages"]
+layout_mode = 2
+theme_override_constants/separation = 12
+metadata/_tab_index = 0
+
+[node name="Title" type="Label" parent="SafeArea/MainLayout/MenuPanel/ContentMargin/Pages/MainPage"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.94, 0.95, 0.96, 1)
+theme_override_font_sizes/font_size = 30
+text = "Пауза"
+
+[node name="Description" type="Label" parent="SafeArea/MainLayout/MenuPanel/ContentMargin/Pages/MainPage"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.58, 0.61, 0.63, 1)
+theme_override_font_sizes/font_size = 16
+text = "Управление текущей игровой сессией"
+
+[node name="Spacer" type="Control" parent="SafeArea/MainLayout/MenuPanel/ContentMargin/Pages/MainPage"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ContinueButton" type="Button" parent="SafeArea/MainLayout/MenuPanel/ContentMargin/Pages/MainPage"]
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+text = "Продолжить"
+
+[node name="LocationsButton" type="Button" parent="SafeArea/MainLayout/MenuPanel/ContentMargin/Pages/MainPage"]
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+tooltip_text = "Будет подключено вместе с загрузчиком локаций"
+disabled = true
+text = "Сменить локацию — скоро"
+
+[node name="SettingsButton" type="Button" parent="SafeArea/MainLayout/MenuPanel/ContentMargin/Pages/MainPage"]
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+text = "Настройки"
+
+[node name="MainMenuButton" type="Button" parent="SafeArea/MainLayout/MenuPanel/ContentMargin/Pages/MainPage"]
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+tooltip_text = "Станет доступно после завершения главного меню"
+disabled = true
+text = "Главное меню — скоро"
+
+[node name="SettingsPage" type="VBoxContainer" parent="SafeArea/MainLayout/MenuPanel/ContentMargin/Pages"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 18
+metadata/_tab_index = 1
+
+[node name="Title" type="Label" parent="SafeArea/MainLayout/MenuPanel/ContentMargin/Pages/SettingsPage"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.94, 0.95, 0.96, 1)
+theme_override_font_sizes/font_size = 30
+text = "Настройки"
+
+[node name="Description" type="Label" parent="SafeArea/MainLayout/MenuPanel/ContentMargin/Pages/SettingsPage"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.58, 0.61, 0.63, 1)
+theme_override_font_sizes/font_size = 16
+text = "Основные параметры игры"
+
+[node name="VolumeRow" type="HBoxContainer" parent="SafeArea/MainLayout/MenuPanel/ContentMargin/Pages/SettingsPage"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="VolumeLabel" type="Label" parent="SafeArea/MainLayout/MenuPanel/ContentMargin/Pages/SettingsPage/VolumeRow"]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+text = "Общая громкость"
+
+[node name="VolumeSlider" type="HSlider" parent="SafeArea/MainLayout/MenuPanel/ContentMargin/Pages/SettingsPage/VolumeRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+value = 80.0
+
+[node name="FullscreenCheck" type="CheckButton" parent="SafeArea/MainLayout/MenuPanel/ContentMargin/Pages/SettingsPage"]
+layout_mode = 2
+text = "Полноэкранный режим"
+
+[node name="Spacer" type="Control" parent="SafeArea/MainLayout/MenuPanel/ContentMargin/Pages/SettingsPage"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="BackButton" type="Button" parent="SafeArea/MainLayout/MenuPanel/ContentMargin/Pages/SettingsPage"]
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+text = "Назад"

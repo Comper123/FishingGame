@@ -1,0 +1,198 @@
+[gd_scene load_steps=17 format=3]
+
+[ext_resource type="Script" path="res://scripts/maps/lake_terrain.gd" id="1_terrain"]
+[ext_resource type="Script" path="res://scripts/water_area.gd" id="2_water"]
+[ext_resource type="PackedScene" path="res://scenes/environment/tree.tscn" id="3_tree"]
+[ext_resource type="PackedScene" path="res://scenes/environment/rock.tscn" id="4_rock"]
+
+[sub_resource type="Environment" id="Environment_lake"]
+background_mode = 1
+background_color = Color(0.49, 0.69, 0.82, 1)
+ambient_light_source = 3
+ambient_light_color = Color(0.66, 0.74, 0.76, 1)
+ambient_light_energy = 0.62
+reflected_light_source = 2
+fog_enabled = true
+fog_light_color = Color(0.63, 0.72, 0.74, 1)
+fog_light_energy = 0.65
+fog_density = 0.006
+fog_sky_affect = 0.55
+
+[sub_resource type="StandardMaterial3D" id="Material_terrain"]
+albedo_color = Color(0.19, 0.34, 0.13, 1)
+roughness = 0.95
+texture_filter = 2
+cull_mode = 2
+
+[sub_resource type="Shader" id="Shader_water"]
+code = "shader_type spatial;\nrender_mode blend_mix, depth_prepass_alpha, cull_back;\n\nuniform vec4 shallow_color : source_color = vec4(0.12, 0.43, 0.42, 0.70);\nuniform vec4 deep_color : source_color = vec4(0.025, 0.16, 0.24, 0.88);\nuniform float wave_height = 0.07;\nuniform float wave_speed = 0.65;\nvarying vec3 world_position;\n\nvoid vertex() {\n\tworld_position = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;\n\tfloat wave_a = sin(world_position.x * 0.34 + TIME * wave_speed);\n\tfloat wave_b = cos(world_position.z * 0.29 + TIME * wave_speed * 0.83);\n\tVERTEX.y += (wave_a + wave_b) * wave_height;\n}\n\nvoid fragment() {\n\tfloat shimmer = sin(world_position.x * 0.18 + world_position.z * 0.13 + TIME) * 0.04;\n\tALBEDO = mix(deep_color.rgb, shallow_color.rgb, 0.42 + shimmer);\n\tMETALLIC = 0.05;\n\tROUGHNESS = 0.12;\n\tSPECULAR = 0.9;\n\tALPHA = mix(deep_color.a, shallow_color.a, 0.45);\n}\n"
+
+[sub_resource type="ShaderMaterial" id="Material_water"]
+render_priority = 1
+shader = SubResource("Shader_water")
+
+[sub_resource type="CylinderMesh" id="Mesh_water"]
+material = SubResource("Material_water")
+top_radius = 1.0
+bottom_radius = 1.0
+height = 0.05
+radial_segments = 64
+rings = 1
+
+[sub_resource type="CylinderShape3D" id="Shape_water"]
+radius = 1.0
+height = 3.3
+
+[sub_resource type="BoxShape3D" id="Shape_bank_north_south"]
+size = Vector3(90, 2, 18)
+
+[sub_resource type="BoxShape3D" id="Shape_bank_east_west"]
+size = Vector3(20, 2, 34)
+
+[sub_resource type="StandardMaterial3D" id="Material_dock"]
+albedo_color = Color(0.31, 0.17, 0.075, 1)
+roughness = 0.88
+
+[sub_resource type="BoxMesh" id="Mesh_dock"]
+material = SubResource("Material_dock")
+size = Vector3(3.4, 0.3, 8.5)
+
+[sub_resource type="BoxShape3D" id="Shape_dock"]
+size = Vector3(3.4, 0.3, 8.5)
+
+[sub_resource type="CylinderMesh" id="Mesh_post"]
+material = SubResource("Material_dock")
+top_radius = 0.14
+bottom_radius = 0.17
+height = 2.1
+radial_segments = 8
+
+[sub_resource type="CylinderShape3D" id="Shape_post"]
+radius = 0.18
+height = 2.1
+
+[node name="Lake01" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_lake")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866025, 0.321394, -0.383022, 0, 0.766044, 0.642788, 0.5, -0.55667, 0.663414, 0, 0, 0)
+light_color = Color(1, 0.91, 0.78, 1)
+light_energy = 1.08
+shadow_enabled = true
+directional_shadow_max_distance = 85.0
+
+[node name="Terrain" type="Node3D" parent="."]
+script = ExtResource("1_terrain")
+terrain_material = SubResource("Material_terrain")
+
+[node name="TerrainMesh" type="MeshInstance3D" parent="Terrain"]
+cast_shadow = 1
+
+[node name="TerrainBody" type="StaticBody3D" parent="Terrain"]
+collision_layer = 1
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Terrain/TerrainBody"]
+
+[node name="SouthBankCollision" type="CollisionShape3D" parent="Terrain/TerrainBody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.8, 26)
+shape = SubResource("Shape_bank_north_south")
+
+[node name="NorthBankCollision" type="CollisionShape3D" parent="Terrain/TerrainBody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.8, -26)
+shape = SubResource("Shape_bank_north_south")
+
+[node name="WestBankCollision" type="CollisionShape3D" parent="Terrain/TerrainBody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35, -0.8, 0)
+shape = SubResource("Shape_bank_east_west")
+
+[node name="EastBankCollision" type="CollisionShape3D" parent="Terrain/TerrainBody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35, -0.8, 0)
+shape = SubResource("Shape_bank_east_west")
+
+[node name="Water" type="MeshInstance3D" parent="."]
+transform = Transform3D(24.5, 0, 0, 0, 1, 0, 0, 0, 16.5, 0, 0.06, 0)
+mesh = SubResource("Mesh_water")
+cast_shadow = 0
+
+[node name="WaterArea" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.59, 0)
+collision_layer = 8
+collision_mask = 4
+script = ExtResource("2_water")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WaterArea"]
+transform = Transform3D(24.5, 0, 0, 0, 1, 0, 0, 0, 16.5, 0, 0, 0)
+shape = SubResource("Shape_water")
+
+[node name="Dock" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.32, 17.7)
+collision_layer = 1
+collision_mask = 2
+
+[node name="Deck" type="MeshInstance3D" parent="Dock"]
+mesh = SubResource("Mesh_dock")
+
+[node name="DeckCollision" type="CollisionShape3D" parent="Dock"]
+shape = SubResource("Shape_dock")
+
+[node name="PostLeft" type="MeshInstance3D" parent="Dock"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.35, -0.75, -3.45)
+mesh = SubResource("Mesh_post")
+
+[node name="PostRight" type="MeshInstance3D" parent="Dock"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, -0.75, -3.45)
+mesh = SubResource("Mesh_post")
+
+[node name="PostLeftCollision" type="CollisionShape3D" parent="Dock"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.35, -0.75, -3.45)
+shape = SubResource("Shape_post")
+
+[node name="PostRightCollision" type="CollisionShape3D" parent="Dock"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, -0.75, -3.45)
+shape = SubResource("Shape_post")
+
+[node name="Trees" type="Node3D" parent="."]
+
+[node name="Tree01" parent="Trees" instance=ExtResource("3_tree")]
+transform = Transform3D(1.15, 0, 0, 0, 1.15, 0, 0, 0, 1.15, -34, 0.4, -24)
+
+[node name="Tree02" parent="Trees" instance=ExtResource("3_tree")]
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, -29, 0.3, -13)
+
+[node name="Tree03" parent="Trees" instance=ExtResource("3_tree")]
+transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, 0, 0, 1.25, 33, 0.5, -21)
+
+[node name="Tree04" parent="Trees" instance=ExtResource("3_tree")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31, 0.4, -7)
+
+[node name="Tree05" parent="Trees" instance=ExtResource("3_tree")]
+transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, -37, 0.6, 8)
+
+[node name="Tree06" parent="Trees" instance=ExtResource("3_tree")]
+transform = Transform3D(0.85, 0, 0, 0, 0.85, 0, 0, 0, 0.85, 35, 0.5, 15)
+
+[node name="Tree07" parent="Trees" instance=ExtResource("3_tree")]
+transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, -28, 0.5, 27)
+
+[node name="Tree08" parent="Trees" instance=ExtResource("3_tree")]
+transform = Transform3D(1.05, 0, 0, 0, 1.05, 0, 0, 0, 1.05, 27, 0.4, 29)
+
+[node name="Rocks" type="Node3D" parent="."]
+
+[node name="Rock01" parent="Rocks" instance=ExtResource("4_rock")]
+transform = Transform3D(1.4, 0, 0, 0, 1.2, 0, 0, 0, 1.1, -22, -0.1, 12)
+
+[node name="Rock02" parent="Rocks" instance=ExtResource("4_rock")]
+transform = Transform3D(0.8, 0, 0, 0, 0.7, 0, 0, 0, 0.9, 23, -0.15, -9)
+
+[node name="Rock03" parent="Rocks" instance=ExtResource("4_rock")]
+transform = Transform3D(1.1, 0, 0, 0, 0.85, 0, 0, 0, 1.3, -18, -0.15, -16)
+
+[node name="Rock04" parent="Rocks" instance=ExtResource("4_rock")]
+transform = Transform3D(0.7, 0, 0, 0, 0.55, 0, 0, 0, 0.85, 17, -0.2, 16)
+
+[node name="PlayerSpawn" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 26)

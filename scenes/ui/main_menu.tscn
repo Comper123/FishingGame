@@ -1,0 +1,133 @@
+[gd_scene format=3 uid="uid://qae8am6v8ohx"]
+
+[ext_resource type="Theme" uid="uid://ba6l1qsgmjec" path="res://assets/ui/graphite_theme.tres" id="1_sl1te"]
+[ext_resource type="Script" uid="uid://cjv5ga4c2dv1o" path="res://scripts/ui/main_menu.gd" id="2_fe2o3"]
+[ext_resource type="Script" uid="uid://cvr8c3osej2vv" path="res://scripts/data/location_data.gd" id="3_1g8jr"]
+[ext_resource type="Resource" uid="uid://cv6arj0jiuae4" path="res://data/locations/forest_lake.tres" id="4_x2yvf"]
+[ext_resource type="Resource" path="res://data/locations/river_valley.tres" id="5_uhagc"]
+
+[node name="MainMenu" type="Control" unique_id=1753093441]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_sl1te")
+script = ExtResource("2_fe2o3")
+locations = Array[ExtResource("3_1g8jr")]([ExtResource("4_x2yvf"), ExtResource("5_uhagc")])
+
+[node name="Background" type="ColorRect" parent="." unique_id=220159065]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.10980392, 0.11372549, 0.12156863, 1)
+
+[node name="SafeArea" type="MarginContainer" parent="." unique_id=2112173140]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 56
+theme_override_constants/margin_top = 56
+theme_override_constants/margin_right = 56
+theme_override_constants/margin_bottom = 56
+
+[node name="MainLayout" type="HBoxContainer" parent="SafeArea" unique_id=2098476801]
+layout_mode = 2
+theme_override_constants/separation = 48
+
+[node name="Navigation" type="VBoxContainer" parent="SafeArea/MainLayout" unique_id=777375021]
+custom_minimum_size = Vector2(360, 0)
+layout_mode = 2
+
+[node name="GameTitle" type="Label" parent="SafeArea/MainLayout/Navigation" unique_id=518829952]
+layout_mode = 2
+theme_override_font_sizes/font_size = 42
+text = "ТИХАЯ ВОДА"
+
+[node name="Subtitle" type="Label" parent="SafeArea/MainLayout/Navigation" unique_id=241820622]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.53333336, 0.5529412, 0.57254905, 1)
+text = "Симулятор рыбалки"
+
+[node name="Spacer" type="Control" parent="SafeArea/MainLayout/Navigation" unique_id=510808291]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="PlayButton" type="Button" parent="SafeArea/MainLayout/Navigation" unique_id=359155613]
+layout_mode = 2
+text = "Играть"
+
+[node name="SettingsButton" type="Button" parent="SafeArea/MainLayout/Navigation" unique_id=243243441]
+layout_mode = 2
+text = "Настройки"
+
+[node name="ExitButton" type="Button" parent="SafeArea/MainLayout/Navigation" unique_id=1347664251]
+layout_mode = 2
+text = "Выход"
+
+[node name="ContentPanel" type="PanelContainer" parent="SafeArea/MainLayout" unique_id=600960207]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ContentMargin" type="MarginContainer" parent="SafeArea/MainLayout/ContentPanel" unique_id=1437851871]
+layout_mode = 2
+
+[node name="Pages" type="TabContainer" parent="SafeArea/MainLayout/ContentPanel/ContentMargin" unique_id=43187499]
+layout_mode = 2
+current_tab = 1
+
+[node name="HomePage" type="VBoxContainer" parent="SafeArea/MainLayout/ContentPanel/ContentMargin/Pages" unique_id=480254645]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 0
+
+[node name="SectionTitle" type="Label" parent="SafeArea/MainLayout/ContentPanel/ContentMargin/Pages/HomePage" unique_id=798466554]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9490196, 0.9529412, 0.95686275, 1)
+theme_override_font_sizes/font_size = 30
+text = "Добро пожаловать"
+
+[node name="SectionDescription" type="Label" parent="SafeArea/MainLayout/ContentPanel/ContentMargin/Pages/HomePage" unique_id=1526966244]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6039216, 0.62352943, 0.64705884, 1)
+theme_override_font_sizes/font_size = 17
+text = "Выберите действие в меню слева"
+autowrap_mode = 3
+
+[node name="LocationsPage" type="VBoxContainer" parent="SafeArea/MainLayout/ContentPanel/ContentMargin/Pages" unique_id=1768241309]
+layout_mode = 2
+metadata/_tab_index = 1
+
+[node name="Title" type="Label" parent="SafeArea/MainLayout/ContentPanel/ContentMargin/Pages/LocationsPage" unique_id=1585207508]
+layout_mode = 2
+text = "Выбор локации"
+
+[node name="Description" type="Label" parent="SafeArea/MainLayout/ContentPanel/ContentMargin/Pages/LocationsPage" unique_id=189121006]
+layout_mode = 2
+text = "Выберите водоём, на который хотите отправиться"
+
+[node name="LocationsGrid" type="GridContainer" parent="SafeArea/MainLayout/ContentPanel/ContentMargin/Pages/LocationsPage" unique_id=1026807648]
+layout_mode = 2
+theme_override_constants/h_separation = 16
+theme_override_constants/v_separation = 16
+columns = 3
+
+[node name="SettingsPage" type="VBoxContainer" parent="SafeArea/MainLayout/ContentPanel/ContentMargin/Pages" unique_id=1651701634]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 2
+
+[node name="Title" type="Label" parent="SafeArea/MainLayout/ContentPanel/ContentMargin/Pages/SettingsPage" unique_id=750811297]
+layout_mode = 2
+text = "Настройки"
+
+[node name="Description" type="Label" parent="SafeArea/MainLayout/ContentPanel/ContentMargin/Pages/SettingsPage" unique_id=1878407982]
+layout_mode = 2
+text = "Настройки будут добавлены позже"
