@@ -5,10 +5,14 @@
 [ext_resource type="Script" uid="uid://begayj0omo2" path="res://scripts/inventory/inventory_ui.gd" id="3_dqkch"]
 [ext_resource type="Resource" uid="uid://ddyal3h2uq40y" path="res://data/equipment/lines/starter_mono_line.tres" id="3_fjrip"]
 [ext_resource type="Script" uid="uid://l006pwvfocv1" path="res://scripts/inventory/fishing_inventory.gd" id="3_qhqgy"]
+[ext_resource type="PackedScene" uid="uid://bo4iwet5vu1cl" path="res://scenes/equipment/float_rod.tscn" id="4_3v2ag"]
 [ext_resource type="PackedScene" uid="uid://ddxnwf2ro24vm" path="res://scenes/ui/fish_card.tscn" id="4_qlg0r"]
 [ext_resource type="Script" uid="uid://o31av825fcqy" path="res://scripts/equipment/fishing_loadout.gd" id="6_tuyoq"]
 [ext_resource type="Script" uid="uid://umhwbr0flmhw" path="res://scripts/economy/wallet.gd" id="8_smehm"]
 [ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="9_pause"]
+[ext_resource type="Script" uid="uid://mv0mh31xg1kq" path="res://scripts/ui/cast_charge_ring.gd" id="10_jej6c"]
+[ext_resource type="PackedScene" path="res://scenes/ui/line_catalog.tscn" id="catalog"]
+[ext_resource type="Theme" uid="uid://ba6l1qsgmjec" path="res://assets/ui/graphite_theme.tres" id="gear_theme"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_1vivr"]
 
@@ -18,6 +22,10 @@
 bg_color = Color(0.025, 0.035, 0.04, 0.94)
 
 [sub_resource type="StyleBoxFlat" id="StyleBox_input_normal"]
+content_margin_left = 14.0
+content_margin_top = 10.0
+content_margin_right = 14.0
+content_margin_bottom = 10.0
 bg_color = Color(0.055, 0.09, 0.1, 0.95)
 border_width_left = 1
 border_width_top = 1
@@ -28,12 +36,12 @@ corner_radius_top_left = 10
 corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
-content_margin_left = 14.0
-content_margin_right = 14.0
-content_margin_top = 10.0
-content_margin_bottom = 10.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBox_input_focus"]
+content_margin_left = 13.0
+content_margin_top = 9.0
+content_margin_right = 13.0
+content_margin_bottom = 9.0
 bg_color = Color(0.065, 0.11, 0.12, 1)
 border_width_left = 2
 border_width_top = 2
@@ -44,12 +52,10 @@ corner_radius_top_left = 10
 corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
-content_margin_left = 13.0
-content_margin_right = 13.0
-content_margin_top = 9.0
-content_margin_bottom = 9.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBox_button_normal"]
+content_margin_left = 14.0
+content_margin_right = 14.0
 bg_color = Color(0.07, 0.12, 0.13, 1)
 border_width_left = 1
 border_width_top = 1
@@ -60,22 +66,6 @@ corner_radius_top_left = 10
 corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
-content_margin_left = 14.0
-content_margin_right = 14.0
-
-[sub_resource type="StyleBoxFlat" id="StyleBox_button_hover"]
-bg_color = Color(0.1, 0.2, 0.2, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.3, 0.72, 0.64, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
-content_margin_left = 14.0
-content_margin_right = 14.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBox_button_pressed"]
 bg_color = Color(0.16, 0.34, 0.31, 1)
@@ -84,6 +74,20 @@ border_width_top = 1
 border_width_right = 1
 border_width_bottom = 1
 border_color = Color(0.38, 0.84, 0.72, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_button_hover"]
+content_margin_left = 14.0
+content_margin_right = 14.0
+bg_color = Color(0.1, 0.2, 0.2, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.3, 0.72, 0.64, 1)
 corner_radius_top_left = 10
 corner_radius_top_right = 10
 corner_radius_bottom_right = 10
@@ -128,6 +132,11 @@ current = true
 [node name="CastOrigin" type="Marker3D" parent="CameraPivot" unique_id=1998034374]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1)
 
+[node name="RodSocket" type="Node3D" parent="CameraPivot" unique_id=848993475]
+transform = Transform3D(0.99026805, -0.13236149, 0.043006852, 0, 0.30901697, 0.95105654, -0.1391731, -0.9418009, 0.30600965, 0.28, -0.25, -0.45)
+
+[node name="FloatRod" parent="CameraPivot/RodSocket" unique_id=1747628541 instance=ExtResource("4_3v2ag")]
+
 [node name="HUD" type="CanvasLayer" parent="." unique_id=1682347772]
 
 [node name="CatchLabel" type="Label" parent="HUD" unique_id=303071745]
@@ -140,7 +149,7 @@ theme_override_font_sizes/font_size = 24
 [node name="MessageTimer" type="Timer" parent="HUD" unique_id=2122942537]
 one_shot = true
 
-[node name="PauseMenu" parent="HUD" instance=ExtResource("9_pause")]
+[node name="PauseMenu" parent="HUD" unique_id=1338381783 instance=ExtResource("9_pause")]
 
 [node name="InventoryPanel" type="PanelContainer" parent="HUD" unique_id=1246194017 node_paths=PackedStringArray("inventory")]
 visible = false
@@ -205,11 +214,11 @@ theme_override_colors/font_color = Color(0.82, 0.9, 0.87, 1)
 theme_override_colors/font_hover_color = Color(0.95, 1, 0.98, 1)
 theme_override_font_sizes/font_size = 16
 theme_override_styles/normal = SubResource("StyleBox_button_normal")
-theme_override_styles/hover = SubResource("StyleBox_button_hover")
 theme_override_styles/pressed = SubResource("StyleBox_button_pressed")
+theme_override_styles/hover = SubResource("StyleBox_button_hover")
 theme_override_styles/focus = SubResource("StyleBox_empty")
-item_count = 1
 selected = 0
+item_count = 1
 popup/item_0/text = "Все виды"
 popup/item_0/id = 0
 
@@ -221,11 +230,11 @@ theme_override_colors/font_color = Color(0.82, 0.9, 0.87, 1)
 theme_override_colors/font_hover_color = Color(0.95, 1, 0.98, 1)
 theme_override_font_sizes/font_size = 16
 theme_override_styles/normal = SubResource("StyleBox_button_normal")
-theme_override_styles/hover = SubResource("StyleBox_button_hover")
 theme_override_styles/pressed = SubResource("StyleBox_button_pressed")
+theme_override_styles/hover = SubResource("StyleBox_button_hover")
 theme_override_styles/focus = SubResource("StyleBox_empty")
-item_count = 1
 selected = 0
+item_count = 1
 popup/item_0/text = "Сначала новые"
 popup/item_0/id = 0
 
@@ -256,8 +265,8 @@ theme_override_colors/font_color = Color(0.75, 0.83, 0.81, 1)
 theme_override_colors/font_hover_color = Color(1, 0.9, 0.9, 1)
 theme_override_font_sizes/font_size = 24
 theme_override_styles/normal = SubResource("StyleBox_empty")
-theme_override_styles/hover = SubResource("StyleBox_close_hover")
 theme_override_styles/pressed = SubResource("StyleBox_close_hover")
+theme_override_styles/hover = SubResource("StyleBox_close_hover")
 theme_override_styles/focus = SubResource("StyleBox_empty")
 text = "×"
 
@@ -276,7 +285,48 @@ columns = 5
 layout_mode = 2
 theme_override_colors/font_color = Color(0.48, 0.61, 0.6, 1)
 theme_override_font_sizes/font_size = 13
-text = "I или Esc — закрыть садок"
+text = "C или Esc — закрыть садок"
+
+[node name="ShopHint" type="Label" parent="HUD" unique_id=1943407755]
+visible = false
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.8
+anchor_right = 0.5
+anchor_bottom = 0.8
+grow_horizontal = 2
+text = "E — открыть магазин"
+
+[node name="GearPanel" type="PanelContainer" parent="HUD" unique_id=1911104077]
+visible = false
+anchors_preset = -1
+anchor_left = 0.2
+anchor_top = 0.22
+anchor_right = 0.8
+anchor_bottom = 0.78
+theme = ExtResource("gear_theme")
+
+[node name="Content" type="VBoxContainer" parent="HUD/GearPanel" unique_id=777709039]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="Title" type="Label" parent="HUD/GearPanel/Content" unique_id=888622304]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+horizontal_alignment = 1
+
+[node name="Details" type="Label" parent="HUD/GearPanel/Content" unique_id=571196462]
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="Catalog" parent="HUD/GearPanel/Content" unique_id=289110249 instance=ExtResource("catalog")]
+layout_mode = 2
+
+[node name="Close" type="Button" parent="HUD/GearPanel/Content" unique_id=2110934350]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Закрыть"
 
 [node name="TensionBar" type="ProgressBar" parent="HUD" unique_id=1277386736]
 visible = false
@@ -294,6 +344,13 @@ grow_vertical = 0
 theme_override_styles/background = SubResource("StyleBoxFlat_smehm")
 theme_override_styles/fill = SubResource("StyleBoxFlat_fjrip")
 show_percentage = false
+
+[node name="CastChargeRing" type="Control" parent="HUD" unique_id=1623071976]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("10_jej6c")
 
 [node name="FishingInventory" type="Node" parent="." unique_id=722294027]
 script = ExtResource("3_qhqgy")

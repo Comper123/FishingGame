@@ -1,4 +1,6 @@
-[gd_scene load_steps=15 format=3]
+[gd_scene load_steps=16 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/environment/shop.tscn" id="shop"]
 
 [ext_resource type="Script" path="res://scripts/maps/river_terrain.gd" id="1_terrain"]
 [ext_resource type="Script" path="res://scripts/water_area.gd" id="2_water"]
@@ -177,6 +179,9 @@ position = Vector3(30, 0, 9)
 [node name="Rock06" parent="Rocks" instance=ExtResource("4_rock")]
 position = Vector3(34, -0.1, 48)
 scale = Vector3(1.5, 1, 1.2)
+
+[node name="Shop" parent="." instance=ExtResource("shop")]
+position = Vector3(-62, 0.5, 49)
 
 [node name="PlayerSpawn" type="Marker3D" parent="."]
 position = Vector3(-55, 4, 52)

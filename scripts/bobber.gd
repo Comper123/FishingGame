@@ -7,7 +7,8 @@ signal bite_started    # событие, о котором позже сможе
 enum FishingState {
 	FLYING,     # поплавок летит или находится вне воды
 	WAITING,    # находится в воде и ждёт рыбу
-	BITE        # рыба клюнула
+	BITE,       # рыба клюнула
+	HOOCKED     # рыба поймана
 }
 
 
@@ -83,7 +84,8 @@ func exit_water() -> void:
 	
 	# Выключаем рыбалку
 	bite_timer.stop()
-	fishing_state = FishingState.FLYING
+	if fishing_state != FishingState.HOOCKED:
+		fishing_state = FishingState.FLYING
 	
 	
 # Обработчик таймера
@@ -122,8 +124,13 @@ func try_hook() -> bool:
 	if fishing_state != FishingState.BITE:
 		return false
 	bite_timer.stop()
+	fishing_state = FishingState.HOOCKED
+	sleeping = false
 	print("Успешная подсечка")
 	return true
+
+func is_fish_hooked() -> bool:
+	return fishing_state == FishingState.HOOCKED
 
 
 # Установка лески
@@ -182,14 +189,23 @@ func update_line_visual() -> void:
 	if line_anchor == null:
 		line_visual.hide()
 		return
+	
+	var tip := line_anchor.global_position
+	var bobber := global_position
+	var distance := tip.distance_to(bobber)
+	var slack := maxf(released_line_length - distance, 0.0)
+	var sag := minf(slack * 0.4, 0.20)
+	
 	line_visual.show()
 	line_mesh.clear_surfaces()
-	line_mesh.surface_begin(Mesh.PRIMITIVE_LINES, line_material)
-	
-	var bobber_position := line_visual.to_local(global_position)
-	var anchor_position := line_visual.to_local(line_anchor.global_position)
-	line_mesh.surface_add_vertex(bobber_position)
-	line_mesh.surface_add_vertex(anchor_position)
+	line_mesh.surface_begin(Mesh.PRIMITIVE_LINE_STRIP, line_material)
+
+	var segments := 16
+	for i in range(segments + 1):
+		var t := float(i) / segments
+		var point := tip.lerp(bobber, t)
+		point.y -= sag * 4.0 * t * (1.0 - t)
+		line_mesh.surface_add_vertex(line_visual.to_local(point))
 	line_mesh.surface_end()
 
 

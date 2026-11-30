@@ -1,0 +1,48 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="Wood"]
+albedo_color = Color(0.39, 0.24, 0.15, 1)
+
+[sub_resource type="StandardMaterial3D" id="Slate"]
+albedo_color = Color(0.15, 0.2, 0.2, 1)
+
+[sub_resource type="BoxMesh" id="Walls"]
+size = Vector3(6, 4.5, 4)
+material = SubResource("Wood")
+
+[sub_resource type="BoxShape3D" id="Body"]
+size = Vector3(6, 4.5, 4)
+
+[sub_resource type="BoxMesh" id="Roof"]
+size = Vector3(6.7, 0.4, 4.8)
+material = SubResource("Slate")
+
+[sub_resource type="BoxMesh" id="DoorMesh"]
+size = Vector3(1.4, 2.4, 0.12)
+material = SubResource("Slate")
+
+[node name="Shop" type="StaticBody3D"]
+
+[node name="Walls" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1, 0)
+mesh = SubResource("Walls")
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+position = Vector3(0, 1, 0)
+shape = SubResource("Body")
+
+[node name="Roof" type="MeshInstance3D" parent="."]
+position = Vector3(0, 3.3, 0)
+mesh = SubResource("Roof")
+
+[node name="Door" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1, 2.02)
+mesh = SubResource("DoorMesh")
+
+[node name="Entrance" type="Marker3D" parent="." groups=["shop_door"]]
+position = Vector3(0, 1, 2.8)
+
+[node name="Sign" type="Label3D" parent="."]
+position = Vector3(0, 2.7, 2.08)
+text = "РЫБОЛОВНЫЙ МАГАЗИН"
+font_size = 44

@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://bo4iwet5vu1cl"]
+
+[ext_resource type="Script" uid="uid://bguujx5ydwsis" path="res://scripts/equipment/float_rod.gd" id="1_2nmta"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_doimk"]
+top_radius = 0.014
+bottom_radius = 0.025
+height = 3.0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_1vivr"]
+top_radius = 0.008
+bottom_radius = 0.014
+height = 1.5
+
+[node name="FloatRod" type="Node3D" unique_id=1747628541]
+script = ExtResource("1_2nmta")
+
+[node name="Blank" type="MeshInstance3D" parent="." unique_id=987126294]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+mesh = SubResource("CylinderMesh_doimk")
+
+[node name="TipPivot" type="Node3D" parent="." unique_id=879912618]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+
+[node name="TipMesh" type="MeshInstance3D" parent="TipPivot" unique_id=54734632]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+mesh = SubResource("CylinderMesh_1vivr")
+
+[node name="RodTip" type="Marker3D" parent="TipPivot" unique_id=1550593036]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)

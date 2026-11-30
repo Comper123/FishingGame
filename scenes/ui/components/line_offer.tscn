@@ -1,0 +1,41 @@
+[gd_scene format=3]
+
+[sub_resource type="StyleBoxFlat" id="Surface"]
+bg_color = Color(0.18, 0.21, 0.22, 1)
+border_width_top = 2
+border_color = Color(0.48, 0.68, 0.60, 1)
+corner_radius_top_left = 9
+corner_radius_top_right = 9
+corner_radius_bottom_left = 9
+corner_radius_bottom_right = 9
+content_margin_left = 14
+content_margin_right = 14
+content_margin_top = 10
+content_margin_bottom = 10
+
+[node name="LineOffer" type="PanelContainer"]
+custom_minimum_size = Vector2(224, 0)
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("Surface")
+
+[node name="Layout" type="VBoxContainer" parent="."]
+theme_override_constants/separation = 5
+
+[node name="Pack" type="Label" parent="Layout"]
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.68, 0.85, 0.76, 1)
+
+[node name="Image" type="TextureRect" parent="Layout"]
+custom_minimum_size = Vector2(0, 66)
+size_flags_vertical = 3
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Name" type="Label" parent="Layout"]
+autowrap_mode = 3
+theme_override_font_sizes/font_size = 19
+
+[node name="Specs" type="Label" parent="Layout"]
+theme_override_font_sizes/font_size = 14
+
+[node name="Buy" type="Button" parent="Layout"]
