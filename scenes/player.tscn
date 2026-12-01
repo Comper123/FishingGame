@@ -11,6 +11,7 @@
 [ext_resource type="Script" uid="uid://umhwbr0flmhw" path="res://scripts/economy/wallet.gd" id="8_smehm"]
 [ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="9_pause"]
 [ext_resource type="Script" uid="uid://mv0mh31xg1kq" path="res://scripts/ui/cast_charge_ring.gd" id="10_jej6c"]
+[ext_resource type="PackedScene" uid="uid://2ent5c5yaglk" path="res://scenes/ui/game_hud.tscn" id="11_f1ej7"]
 [ext_resource type="PackedScene" path="res://scenes/ui/line_catalog.tscn" id="catalog"]
 [ext_resource type="Theme" uid="uid://ba6l1qsgmjec" path="res://assets/ui/graphite_theme.tres" id="gear_theme"]
 
@@ -112,6 +113,7 @@ corner_detail = 1
 script = ExtResource("1_3vyb7")
 bobber_scene = ExtResource("2_g2els")
 starter_line = ExtResource("3_fjrip")
+rod_move_speed = 45.0
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1201757446]
 mesh = SubResource("CapsuleMesh_1vivr")
@@ -351,6 +353,8 @@ anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 script = ExtResource("10_jej6c")
+
+[node name="GameHUD" parent="HUD" unique_id=1713417454 instance=ExtResource("11_f1ej7")]
 
 [node name="FishingInventory" type="Node" parent="." unique_id=722294027]
 script = ExtResource("3_qhqgy")

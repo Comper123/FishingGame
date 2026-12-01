@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://2ent5c5yaglk"]
+
+[ext_resource type="Script" uid="uid://bdd0mbhc5yvrd" path="res://scripts/ui/level_ring.gd" id="1_xsr0h"]
+
+[node name="GameHUD" type="Control" unique_id=1713417454]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="BottomLeft" type="MarginContainer" parent="." unique_id=1123987008]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = -176.0
+offset_right = 264.0
+offset_bottom = -64.0
+grow_vertical = 0
+
+[node name="BottomRow" type="HBoxContainer" parent="BottomLeft" unique_id=1915106765]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="LevelRing" type="Control" parent="BottomLeft/BottomRow" unique_id=1767495468]
+custom_minimum_size = Vector2(112, 112)
+layout_mode = 2
+script = ExtResource("1_xsr0h")
+
+[node name="Center" type="VBoxContainer" parent="BottomLeft/BottomRow/LevelRing" unique_id=1079547674]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="LevelLabel" type="Label" parent="BottomLeft/BottomRow/LevelRing/Center" unique_id=2026506016]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 30
+text = "1"
+
+[node name="ExperienceLabel" type="Label" parent="BottomLeft/BottomRow/LevelRing/Center" unique_id=135574401]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 12
+text = "0/3к"

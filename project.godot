@@ -17,6 +17,7 @@ config/features=PackedStringArray("4.7")
 [autoload]
 
 GameState="*uid://dwt5sa0a06r4u"
+PlayerProgress="*uid://bobg8iw02s56p"
 
 [display]
 

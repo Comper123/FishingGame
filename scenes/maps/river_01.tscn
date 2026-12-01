@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3]
+[gd_scene format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/environment/shop.tscn" id="shop"]
 
@@ -8,25 +8,43 @@
 [ext_resource type="PackedScene" path="res://scenes/environment/rock.tscn" id="4_rock"]
 [ext_resource type="PackedScene" path="res://scenes/environment/wooden_bridge.tscn" id="5_bridge"]
 
+[ext_resource type="PackedScene" path="res://scenes/environment/fish_market.tscn" id="fish_market"]
+[ext_resource type="Shader" path="res://assets/environment/terrain.gdshader" id="terrain_shader"]
+[ext_resource type="Shader" path="res://assets/environment/cloud_sky.gdshader" id="sky_shader"]
+[ext_resource type="Texture2D" path="res://assets/environment/surface_noise.tres" id="noise"]
+
+[sub_resource type="ShaderMaterial" id="Clouds"]
+shader = ExtResource("sky_shader")
+shader_parameter/cloud_noise = ExtResource("noise")
+shader_parameter/zenith = Color(0.39, 0.53, 0.65, 1)
+shader_parameter/cloud_threshold = 0.44
+shader_parameter/cloud_offset = Vector2(0.57, 0.23)
+
+[sub_resource type="Sky" id="Sky_clouds"]
+sky_material = SubResource("Clouds")
+
 [sub_resource type="Environment" id="Environment_river"]
-background_mode = 1
-background_color = Color(0.43, 0.59, 0.68, 1)
+background_mode = 2
+sky = SubResource("Sky_clouds")
 ambient_light_source = 3
 ambient_light_color = Color(0.62, 0.69, 0.7, 1)
-ambient_light_energy = 0.58
+ambient_light_energy = 0.46
+ambient_light_sky_contribution = 0.34
 fog_enabled = true
 fog_light_color = Color(0.55, 0.64, 0.66, 1)
 fog_light_energy = 0.7
 fog_density = 0.004
 fog_sky_affect = 0.55
 
-[sub_resource type="StandardMaterial3D" id="Material_terrain"]
-albedo_color = Color(0.18, 0.31, 0.14, 1)
-roughness = 0.96
-cull_mode = 2
+[sub_resource type="ShaderMaterial" id="Material_terrain"]
+shader = ExtResource("terrain_shader")
+shader_parameter/surface_noise = ExtResource("noise")
+shader_parameter/water_level = 0.08
+shader_parameter/dry_soil = Color(0.49, 0.42, 0.31, 1)
+shader_parameter/grass_light = Color(0.37, 0.43, 0.22, 1)
 
 [sub_resource type="Shader" id="Shader_river"]
-code = "shader_type spatial;\nrender_mode blend_mix, depth_prepass_alpha, cull_disabled;\n\nuniform vec4 water_color : source_color = vec4(0.045, 0.24, 0.29, 0.82);\nuniform float wave_height = 0.045;\nvarying vec3 world_position;\n\nvoid vertex() {\n\tworld_position = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;\n\tVERTEX.y += sin(world_position.z * 0.42 + TIME * 1.2) * wave_height;\n\tVERTEX.y += cos(world_position.x * 0.3 + TIME * 0.8) * wave_height * 0.5;\n}\n\nvoid fragment() {\n\tfloat flow = sin(world_position.z * 0.22 + TIME * 1.4) * 0.035;\n\tALBEDO = water_color.rgb + flow;\n\tROUGHNESS = 0.16;\n\tSPECULAR = 0.85;\n\tALPHA = water_color.a;\n}\n"
+code = "shader_type spatial;\nrender_mode blend_mix, depth_prepass_alpha, cull_disabled;\n\nuniform vec4 water_color : source_color = vec4(0.045, 0.24, 0.29, 0.82);\nuniform float wave_height = 0.012;\nvarying vec3 world_position;\n\nvoid vertex() {\n\tworld_position = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;\n\tVERTEX.y += sin(world_position.z * 0.42 + TIME * 1.2) * wave_height;\n\tVERTEX.y += cos(world_position.x * 0.3 + TIME * 0.8) * wave_height * 0.5;\n}\n\nvoid fragment() {\n\tfloat ripple_x = sin(dot(world_position.xz, vec2(5.1, 2.8)) + TIME * 1.7);\n\tfloat ripple_z = cos(dot(world_position.xz, vec2(-2.2, 4.7)) - TIME * 1.3);\n\tvec3 ripple_normal = vec3(ripple_x * 0.026, 0.0, ripple_z * 0.022);\n\tNORMAL = normalize(NORMAL + (VIEW_MATRIX * vec4(ripple_normal, 0.0)).xyz);\n\tfloat flow = sin(world_position.z * 0.22 + TIME * 1.4) * 0.035;\n\tALBEDO = water_color.rgb + flow;\n\tROUGHNESS = 0.16;\n\tSPECULAR = 0.85;\n\tALPHA = water_color.a;\n}\n"
 
 [sub_resource type="ShaderMaterial" id="Material_water"]
 render_priority = 1
@@ -161,6 +179,251 @@ scale = Vector3(0.9, 0.9, 0.9)
 position = Vector3(66, 0.6, 50)
 scale = Vector3(1.2, 1.2, 1.2)
 
+[node name="Pine01" parent="Trees" instance=ExtResource("3_tree")]
+position = Vector3(37.02, -0.22, -52.83)
+rotation = Vector3(0, 3.77, 0)
+scale = Vector3(0.80, 0.89, 0.80)
+
+[node name="Pine02" parent="Trees" instance=ExtResource("3_tree")]
+position = Vector3(35.55, -0.22, -46.40)
+rotation = Vector3(0, 2.88, 0)
+scale = Vector3(1.10, 1.35, 1.10)
+
+[node name="Pine03" parent="Trees" instance=ExtResource("3_tree")]
+position = Vector3(35.95, -0.22, -35.81)
+rotation = Vector3(0, 1.56, 0)
+scale = Vector3(1.11, 1.12, 1.11)
+
+[node name="Pine04" parent="Trees" instance=ExtResource("3_tree")]
+position = Vector3(35.50, -0.22, -19.29)
+rotation = Vector3(0, 5.46, 0)
+scale = Vector3(0.95, 0.95, 0.95)
+
+[node name="Pine05" parent="Trees" instance=ExtResource("3_tree")]
+position = Vector3(35.09, -0.22, -10.17)
+rotation = Vector3(0, 5.31, 0)
+scale = Vector3(0.93, 1.08, 0.93)
+
+[node name="Pine06" parent="Trees" instance=ExtResource("3_tree")]
+position = Vector3(35.87, -0.22, -0.40)
+rotation = Vector3(0, 2.63, 0)
+scale = Vector3(1.13, 0.77, 1.13)
+
+[node name="Pine07" parent="Trees" instance=ExtResource("3_tree")]
+position = Vector3(36.29, -0.22, 16.53)
+rotation = Vector3(0, 4.44, 0)
+scale = Vector3(0.91, 1.31, 0.91)
+
+[node name="Pine08" parent="Trees" instance=ExtResource("3_tree")]
+position = Vector3(35.46, -0.22, 28.82)
+rotation = Vector3(0, 4.29, 0)
+scale = Vector3(1.00, 1.10, 1.00)
+
+[node name="Pine09" parent="Trees" instance=ExtResource("3_tree")]
+position = Vector3(37.25, -0.22, 35.20)
+rotation = Vector3(0, 5.08, 0)
+scale = Vector3(0.85, 1.00, 0.85)
+
+[node name="Pine10" parent="Trees" instance=ExtResource("3_tree")]
+position = Vector3(37.23, -0.22, 54.24)
+rotation = Vector3(0, 2.05, 0)
+scale = Vector3(0.99, 1.37, 0.99)
+
+[node name="Pine11" parent="Trees" instance=ExtResource("3_tree")]
+position = Vector3(45.44, -0.22, -55.45)
+rotation = Vector3(0, 3.63, 0)
+scale = Vector3(1.11, 1.37, 1.11)
+
+[node name="Pine12" parent="Trees" instance=ExtResource("3_tree")]
+position = Vector3(43.49, -0.22, -43.19)
+rotation = Vector3(0, 2.96, 0)
+scale = Vector3(1.16, 1.15, 1.16)
+
+[node name="Pine13" parent="Trees" instance=ExtResource("3_tree")]
+position = Vector3(44.31, -0.22, -27.21)
+rotation = Vector3(0, 0.88, 0)
+scale = Vector3(0.94, 0.77, 0.94)
+
+[node name="Pine14" parent="Trees" instance=ExtResource("3_tree")]
+position = Vector3(45.32, -0.22, -18.68)
+rotation = Vector3(0, 0.72, 0)
+scale = Vector3(0.91, 0.99, 0.91)
+
+[node name="Pine15" parent="Trees" instance=ExtResource("3_tree")]
+position = Vector3(44.88, -0.22, -7.40)
+rotation = Vector3(0, 3.14, 0)
+scale = Vector3(0.87, 1.19, 0.87)
+
+[node name="Pine16" parent="Trees" instance=ExtResource("3_tree")]
+position = Vector3(45.55, -0.22, 9.61)
+rotation = Vector3(0, 6.20, 0)
+scale = Vector3(0.89, 0.96, 0.89)
+
+[node name="Pine17" parent="Trees" instance=ExtResource("3_tree")]
+position = Vector3(43.68, -0.22, 17.21)
+rotation = Vector3(0, 3.90, 0)
+scale = Vector3(1.19, 1.00, 1.19)
+
+[node name="Pine18" parent="Trees" instance=ExtResource("3_tree")]
+position = Vector3(44.81, -0.22, 26.31)
+rotation = Vector3(0, 0.40, 0)
+scale = Vector3(1.01, 0.84, 1.01)
+
+[node name="Pine19" parent="Trees" instance=ExtResource("3_tree")]
+position = Vector3(44.46, -0.22, 43.21)
+rotation = Vector3(0, 2.92, 0)
+scale = Vector3(0.97, 1.31, 0.97)
+
+[node name="Pine20" parent="Trees" instance=ExtResource("3_tree")]
+position = Vector3(43.44, -0.22, 54.04)
+rotation = Vector3(0, 6.13, 0)
+scale = Vector3(0.90, 0.83, 0.90)
+
+[node name="Pine21" parent="Trees" instance=ExtResource("3_tree")]
+position = Vector3(54.18, -0.22, -52.11)
+rotation = Vector3(0, 2.18, 0)
+scale = Vector3(0.88, 1.22, 0.88)
+
+[node name="Pine22" parent="Trees" instance=ExtResource("3_tree")]
+position = Vector3(54.32, -0.22, -37.80)
+rotation = Vector3(0, 3.42, 0)
+scale = Vector3(0.85, 0.83, 0.85)
+
+[node name="Pine23" parent="Trees" instance=ExtResource("3_tree")]
+position = Vector3(54.79, -0.22, -28.73)
+rotation = Vector3(0, 3.34, 0)
+scale = Vector3(0.94, 1.37, 0.94)
+
+[node name="Pine24" parent="Trees" instance=ExtResource("3_tree")]
+position = Vector3(53.77, -0.22, -16.07)
+rotation = Vector3(0, 2.26, 0)
+scale = Vector3(1.09, 1.02, 1.09)
+
+[node name="Pine25" parent="Trees" instance=ExtResource("3_tree")]
+position = Vector3(54.80, -0.22, 0.15)
+rotation = Vector3(0, 5.27, 0)
+scale = Vector3(0.87, 0.98, 0.87)
+
+[node name="Pine26" parent="Trees" instance=ExtResource("3_tree")]
+position = Vector3(52.98, -0.22, 9.76)
+rotation = Vector3(0, 1.01, 0)
+scale = Vector3(1.16, 0.96, 1.16)
+
+[node name="Pine27" parent="Trees" instance=ExtResource("3_tree")]
+position = Vector3(55.14, -0.22, 16.01)
+rotation = Vector3(0, 1.33, 0)
+scale = Vector3(1.09, 1.16, 1.09)
+
+[node name="Pine28" parent="Trees" instance=ExtResource("3_tree")]
+position = Vector3(53.21, -0.22, 35.21)
+rotation = Vector3(0, 5.87, 0)
+scale = Vector3(1.02, 1.05, 1.02)
+
+[node name="Pine29" parent="Trees" instance=ExtResource("3_tree")]
+position = Vector3(54.16, -0.22, 45.54)
+rotation = Vector3(0, 4.96, 0)
+scale = Vector3(1.12, 0.83, 1.12)
+
+[node name="Pine30" parent="Trees" instance=ExtResource("3_tree")]
+position = Vector3(52.68, -0.22, 55.21)
+rotation = Vector3(0, 0.14, 0)
+scale = Vector3(0.83, 0.90, 0.83)
+
+[node name="Pine31" parent="Trees" instance=ExtResource("3_tree")]
+position = Vector3(63.93, -0.22, -54.79)
+rotation = Vector3(0, 4.21, 0)
+scale = Vector3(0.83, 1.31, 0.83)
+
+[node name="Pine32" parent="Trees" instance=ExtResource("3_tree")]
+position = Vector3(64.41, -0.22, -43.40)
+rotation = Vector3(0, 4.02, 0)
+scale = Vector3(0.88, 0.82, 0.88)
+
+[node name="Pine33" parent="Trees" instance=ExtResource("3_tree")]
+position = Vector3(63.68, -0.22, -25.56)
+rotation = Vector3(0, 4.03, 0)
+scale = Vector3(0.99, 0.99, 0.99)
+
+[node name="Pine34" parent="Trees" instance=ExtResource("3_tree")]
+position = Vector3(63.97, -0.22, -16.37)
+rotation = Vector3(0, 4.40, 0)
+scale = Vector3(0.83, 1.02, 0.83)
+
+[node name="Pine35" parent="Trees" instance=ExtResource("3_tree")]
+position = Vector3(63.49, -0.22, -7.06)
+rotation = Vector3(0, 2.44, 0)
+scale = Vector3(1.02, 1.29, 1.02)
+
+[node name="Pine36" parent="Trees" instance=ExtResource("3_tree")]
+position = Vector3(64.76, -0.22, 9.14)
+rotation = Vector3(0, 4.42, 0)
+scale = Vector3(1.19, 1.05, 1.19)
+
+[node name="Pine37" parent="Trees" instance=ExtResource("3_tree")]
+position = Vector3(64.79, -0.22, 17.09)
+rotation = Vector3(0, 0.06, 0)
+scale = Vector3(1.16, 1.38, 1.16)
+
+[node name="Pine38" parent="Trees" instance=ExtResource("3_tree")]
+position = Vector3(66.58, -0.22, 28.91)
+rotation = Vector3(0, 4.10, 0)
+scale = Vector3(0.99, 0.91, 0.99)
+
+[node name="Pine39" parent="Trees" instance=ExtResource("3_tree")]
+position = Vector3(66.31, -0.22, 46.68)
+rotation = Vector3(0, 3.36, 0)
+scale = Vector3(1.12, 1.31, 1.12)
+
+[node name="Pine40" parent="Trees" instance=ExtResource("3_tree")]
+position = Vector3(63.78, -0.22, 55.66)
+rotation = Vector3(0, 2.76, 0)
+scale = Vector3(0.95, 1.02, 0.95)
+
+[node name="Pine41" parent="Trees" instance=ExtResource("3_tree")]
+position = Vector3(74.07, -0.22, -43.37)
+rotation = Vector3(0, 0.31, 0)
+scale = Vector3(0.81, 1.04, 0.81)
+
+[node name="Pine42" parent="Trees" instance=ExtResource("3_tree")]
+position = Vector3(75.69, -0.22, -37.92)
+rotation = Vector3(0, 2.85, 0)
+scale = Vector3(1.13, 1.12, 1.13)
+
+[node name="Pine43" parent="Trees" instance=ExtResource("3_tree")]
+position = Vector3(76.09, -0.22, -27.20)
+rotation = Vector3(0, 1.11, 0)
+scale = Vector3(0.94, 1.23, 0.94)
+
+[node name="Pine44" parent="Trees" instance=ExtResource("3_tree")]
+position = Vector3(74.23, -0.22, -10.10)
+rotation = Vector3(0, 1.42, 0)
+scale = Vector3(0.87, 1.12, 0.87)
+
+[node name="Pine45" parent="Trees" instance=ExtResource("3_tree")]
+position = Vector3(75.06, -0.22, 0.22)
+rotation = Vector3(0, 1.49, 0)
+scale = Vector3(1.00, 1.10, 1.00)
+
+[node name="Pine46" parent="Trees" instance=ExtResource("3_tree")]
+position = Vector3(74.82, -0.22, 10.11)
+rotation = Vector3(0, 0.16, 0)
+scale = Vector3(1.15, 1.30, 1.15)
+
+[node name="Pine47" parent="Trees" instance=ExtResource("3_tree")]
+position = Vector3(75.74, -0.22, 28.45)
+rotation = Vector3(0, 3.87, 0)
+scale = Vector3(0.86, 1.04, 0.86)
+
+[node name="Pine48" parent="Trees" instance=ExtResource("3_tree")]
+position = Vector3(74.92, -0.22, 35.24)
+rotation = Vector3(0, 3.90, 0)
+scale = Vector3(0.87, 0.78, 0.87)
+
+[node name="Pine49" parent="Trees" instance=ExtResource("3_tree")]
+position = Vector3(74.55, -0.22, 44.38)
+rotation = Vector3(0, 1.87, 0)
+scale = Vector3(1.09, 0.85, 1.09)
+
 [node name="Rocks" type="Node3D" parent="."]
 
 [node name="Rock01" parent="Rocks" instance=ExtResource("4_rock")]
@@ -182,6 +445,9 @@ scale = Vector3(1.5, 1, 1.2)
 
 [node name="Shop" parent="." instance=ExtResource("shop")]
 position = Vector3(-62, 0.5, 49)
+
+[node name="FishMarket" parent="." instance=ExtResource("fish_market")]
+position = Vector3(-48, 0.5, 49)
 
 [node name="PlayerSpawn" type="Marker3D" parent="."]
 position = Vector3(-55, 4, 52)

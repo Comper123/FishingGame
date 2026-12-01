@@ -1,0 +1,93 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/environment/cabin.tscn" id="cabin"]
+
+[sub_resource type="StandardMaterial3D" id="CanopyCanvas"]
+albedo_color = Color(0.30, 0.38, 0.31, 1)
+roughness = 0.92
+metallic = 0.0
+
+[sub_resource type="StandardMaterial3D" id="Beam"]
+albedo_color = Color(0.40, 0.29, 0.22, 1)
+roughness = 0.94
+metallic = 0.0
+
+[sub_resource type="BoxMesh" id="Canopy"]
+material = SubResource("CanopyCanvas")
+size = Vector3(5.76, 0.095, 1.25)
+
+[sub_resource type="BoxMesh" id="Bracket"]
+material = SubResource("Beam")
+size = Vector3(0.10, 0.86, 0.12)
+
+[sub_resource type="BoxMesh" id="Crate"]
+material = SubResource("Beam")
+size = Vector3(0.73, 0.42, 0.49)
+
+[sub_resource type="BoxMesh" id="CrateBand"]
+material = SubResource("CanopyCanvas")
+size = Vector3(0.09, 0.44, 0.53)
+
+[node name="FishMarket" instance=ExtResource("cabin")]
+
+[node name="Entrance" type="Marker3D" parent="."]
+position = Vector3(0, 1, 2.8)
+
+[node name="Sign" type="Label3D" parent="."]
+position = Vector3(0, 2.86, 2.163)
+pixel_size = 0.0045
+modulate = Color(0.94, 0.89, 0.73, 1)
+outline_size = 0
+text = "ПРИЁМ РЫБЫ"
+font_size = 44
+
+[node name="Canopy" type="MeshInstance3D" parent="."]
+position = Vector3(0, 2.48, 2.61)
+rotation_degrees = Vector3(12, 0, 0)
+mesh = SubResource("Canopy")
+
+[node name="LeftBracket" type="MeshInstance3D" parent="."]
+position = Vector3(-2.72, 2.12, 2.36)
+rotation_degrees = Vector3(52, 0, 0)
+mesh = SubResource("Bracket")
+
+[node name="RightBracket" type="MeshInstance3D" parent="."]
+position = Vector3(2.72, 2.12, 2.36)
+rotation_degrees = Vector3(52, 0, 0)
+mesh = SubResource("Bracket")
+
+[node name="Crate1" type="MeshInstance3D" parent="."]
+position = Vector3(-2.0, 0.62, 2.54)
+mesh = SubResource("Crate")
+
+[node name="Crate1LeftBand" type="MeshInstance3D" parent="."]
+position = Vector3(-2.25, 0.62, 2.54)
+mesh = SubResource("CrateBand")
+
+[node name="Crate1RightBand" type="MeshInstance3D" parent="."]
+position = Vector3(-1.75, 0.62, 2.54)
+mesh = SubResource("CrateBand")
+
+[node name="Crate2" type="MeshInstance3D" parent="."]
+position = Vector3(-1.2, 0.62, 2.5)
+mesh = SubResource("Crate")
+
+[node name="Crate2LeftBand" type="MeshInstance3D" parent="."]
+position = Vector3(-1.45, 0.62, 2.5)
+mesh = SubResource("CrateBand")
+
+[node name="Crate2RightBand" type="MeshInstance3D" parent="."]
+position = Vector3(-0.95, 0.62, 2.5)
+mesh = SubResource("CrateBand")
+
+[node name="Crate3" type="MeshInstance3D" parent="."]
+position = Vector3(-2.0, 1.05, 2.55)
+mesh = SubResource("Crate")
+
+[node name="Crate3LeftBand" type="MeshInstance3D" parent="."]
+position = Vector3(-2.25, 1.05, 2.55)
+mesh = SubResource("CrateBand")
+
+[node name="Crate3RightBand" type="MeshInstance3D" parent="."]
+position = Vector3(-1.75, 1.05, 2.55)
+mesh = SubResource("CrateBand")

@@ -36,11 +36,11 @@ func _build_terrain() -> void:
 			var p11 := _terrain_point(x_index + 1, z_index + 1, noise)
 
 			_add_terrain_vertex(surface, p00)
+			_add_terrain_vertex(surface, p11)
 			_add_terrain_vertex(surface, p01)
-			_add_terrain_vertex(surface, p11)
 			_add_terrain_vertex(surface, p00)
-			_add_terrain_vertex(surface, p11)
 			_add_terrain_vertex(surface, p10)
+			_add_terrain_vertex(surface, p11)
 
 	surface.generate_normals()
 	surface.index()
@@ -61,8 +61,9 @@ func _build_water() -> void:
 	for index in range(segments):
 		var z0 := lerpf(-terrain_size.y * 0.5, terrain_size.y * 0.5, float(index) / segments)
 		var z1 := lerpf(-terrain_size.y * 0.5, terrain_size.y * 0.5, float(index + 1) / segments)
-		var half_width_0 := _river_width_at(z0) * 0.96
-		var half_width_1 := _river_width_at(z1) * 0.96
+		# Extend the surface into the sloped banks so the terrain clips its edge.
+		var half_width_0 := _river_width_at(z0) + 5.5
+		var half_width_1 := _river_width_at(z1) + 5.5
 		var center_0 := _river_center_at(z0)
 		var center_1 := _river_center_at(z1)
 		var left_0 := Vector3(center_0 - half_width_0, 0.08, z0)
@@ -71,11 +72,11 @@ func _build_water() -> void:
 		var right_1 := Vector3(center_1 + half_width_1, 0.08, z1)
 
 		_add_water_vertex(surface, left_0, Vector2(0.0, float(index) / segments))
+		_add_water_vertex(surface, right_1, Vector2(1.0, float(index + 1) / segments))
 		_add_water_vertex(surface, left_1, Vector2(0.0, float(index + 1) / segments))
-		_add_water_vertex(surface, right_1, Vector2(1.0, float(index + 1) / segments))
 		_add_water_vertex(surface, left_0, Vector2(0.0, float(index) / segments))
-		_add_water_vertex(surface, right_1, Vector2(1.0, float(index + 1) / segments))
 		_add_water_vertex(surface, right_0, Vector2(1.0, float(index) / segments))
+		_add_water_vertex(surface, right_1, Vector2(1.0, float(index + 1) / segments))
 
 	surface.generate_normals()
 	water_mesh.mesh = surface.commit()

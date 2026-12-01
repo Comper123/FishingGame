@@ -39,12 +39,12 @@ func _build_terrain() -> void:
 			var p11 := _terrain_point(x_index + 1, z_index + 1, noise)
 
 			_add_vertex(surface, p00)
-			_add_vertex(surface, p01)
 			_add_vertex(surface, p11)
+			_add_vertex(surface, p01)
 
 			_add_vertex(surface, p00)
-			_add_vertex(surface, p11)
 			_add_vertex(surface, p10)
+			_add_vertex(surface, p11)
 
 	surface.generate_normals()
 	surface.index()

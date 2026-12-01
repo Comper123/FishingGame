@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=3]
+[gd_scene format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/environment/shop.tscn" id="shop"]
 
@@ -7,12 +7,26 @@
 [ext_resource type="PackedScene" path="res://scenes/environment/tree.tscn" id="3_tree"]
 [ext_resource type="PackedScene" path="res://scenes/environment/rock.tscn" id="4_rock"]
 
+[ext_resource type="PackedScene" path="res://scenes/environment/fish_market.tscn" id="fish_market"]
+[ext_resource type="Shader" path="res://assets/environment/terrain.gdshader" id="terrain_shader"]
+[ext_resource type="Shader" path="res://assets/environment/cloud_sky.gdshader" id="sky_shader"]
+[ext_resource type="Texture2D" path="res://assets/environment/surface_noise.tres" id="noise"]
+[ext_resource type="Shader" path="res://assets/environment/weathered_wood.gdshader" id="wood"]
+
+[sub_resource type="ShaderMaterial" id="Clouds"]
+shader = ExtResource("sky_shader")
+shader_parameter/cloud_noise = ExtResource("noise")
+
+[sub_resource type="Sky" id="Sky_clouds"]
+sky_material = SubResource("Clouds")
+
 [sub_resource type="Environment" id="Environment_lake"]
-background_mode = 1
-background_color = Color(0.49, 0.69, 0.82, 1)
+background_mode = 2
+sky = SubResource("Sky_clouds")
 ambient_light_source = 3
 ambient_light_color = Color(0.66, 0.74, 0.76, 1)
-ambient_light_energy = 0.62
+ambient_light_energy = 0.46
+ambient_light_sky_contribution = 0.34
 reflected_light_source = 2
 fog_enabled = true
 fog_light_color = Color(0.63, 0.72, 0.74, 1)
@@ -20,14 +34,13 @@ fog_light_energy = 0.65
 fog_density = 0.006
 fog_sky_affect = 0.55
 
-[sub_resource type="StandardMaterial3D" id="Material_terrain"]
-albedo_color = Color(0.19, 0.34, 0.13, 1)
-roughness = 0.95
-texture_filter = 2
-cull_mode = 2
+[sub_resource type="ShaderMaterial" id="Material_terrain"]
+shader = ExtResource("terrain_shader")
+shader_parameter/surface_noise = ExtResource("noise")
+shader_parameter/water_level = 0.06
 
 [sub_resource type="Shader" id="Shader_water"]
-code = "shader_type spatial;\nrender_mode blend_mix, depth_prepass_alpha, cull_back;\n\nuniform vec4 shallow_color : source_color = vec4(0.12, 0.43, 0.42, 0.70);\nuniform vec4 deep_color : source_color = vec4(0.025, 0.16, 0.24, 0.88);\nuniform float wave_height = 0.07;\nuniform float wave_speed = 0.65;\nvarying vec3 world_position;\n\nvoid vertex() {\n\tworld_position = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;\n\tfloat wave_a = sin(world_position.x * 0.34 + TIME * wave_speed);\n\tfloat wave_b = cos(world_position.z * 0.29 + TIME * wave_speed * 0.83);\n\tVERTEX.y += (wave_a + wave_b) * wave_height;\n}\n\nvoid fragment() {\n\tfloat shimmer = sin(world_position.x * 0.18 + world_position.z * 0.13 + TIME) * 0.04;\n\tALBEDO = mix(deep_color.rgb, shallow_color.rgb, 0.42 + shimmer);\n\tMETALLIC = 0.05;\n\tROUGHNESS = 0.12;\n\tSPECULAR = 0.9;\n\tALPHA = mix(deep_color.a, shallow_color.a, 0.45);\n}\n"
+code = "shader_type spatial;\nrender_mode blend_mix, depth_prepass_alpha, cull_back;\n\nuniform vec4 shallow_color : source_color = vec4(0.12, 0.43, 0.42, 0.70);\nuniform vec4 deep_color : source_color = vec4(0.025, 0.16, 0.24, 0.88);\nuniform float wave_height = 0.016;\nuniform float wave_speed = 0.65;\nvarying vec3 world_position;\n\nvoid vertex() {\n\tworld_position = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;\n\tfloat wave_a = sin(world_position.x * 0.34 + TIME * wave_speed);\n\tfloat wave_b = cos(world_position.z * 0.29 + TIME * wave_speed * 0.83);\n\tVERTEX.y += (wave_a + wave_b) * wave_height;\n}\n\nvoid fragment() {\n\tfloat ripple_x = sin(dot(world_position.xz, vec2(5.1, 2.8)) + TIME * 1.7);\n\tfloat ripple_z = cos(dot(world_position.xz, vec2(-2.2, 4.7)) - TIME * 1.3);\n\tvec3 ripple_normal = vec3(ripple_x * 0.026, 0.0, ripple_z * 0.022);\n\tNORMAL = normalize(NORMAL + (VIEW_MATRIX * vec4(ripple_normal, 0.0)).xyz);\n\tfloat shimmer = sin(world_position.x * 0.18 + world_position.z * 0.13 + TIME) * 0.04;\n\tALBEDO = mix(deep_color.rgb, shallow_color.rgb, 0.42 + shimmer);\n\tMETALLIC = 0.05;\n\tROUGHNESS = 0.12;\n\tSPECULAR = 0.9;\n\tALPHA = mix(deep_color.a, shallow_color.a, 0.45);\n}\n"
 
 [sub_resource type="ShaderMaterial" id="Material_water"]
 render_priority = 1
@@ -51,9 +64,25 @@ size = Vector3(90, 2, 18)
 [sub_resource type="BoxShape3D" id="Shape_bank_east_west"]
 size = Vector3(20, 2, 34)
 
-[sub_resource type="StandardMaterial3D" id="Material_dock"]
-albedo_color = Color(0.31, 0.17, 0.075, 1)
-roughness = 0.88
+[sub_resource type="ShaderMaterial" id="Material_dock"]
+shader = ExtResource("wood")
+shader_parameter/surface_noise = ExtResource("noise")
+shader_parameter/wood_color = Color(0.46, 0.35, 0.25, 1)
+shader_parameter/grain_axis = Vector3(1, 0, 0)
+shader_parameter/seam_axis = Vector3(0, 0, 1)
+shader_parameter/board_width = 0.29
+
+[sub_resource type="ShaderMaterial" id="Material_dock_beam"]
+shader = ExtResource("wood")
+shader_parameter/surface_noise = ExtResource("noise")
+shader_parameter/wood_color = Color(0.35, 0.25, 0.17, 1)
+shader_parameter/grain_axis = Vector3(0, 0, 1)
+shader_parameter/seam_axis = Vector3(0, 0, 1)
+shader_parameter/board_width = 0
+
+[sub_resource type="BoxMesh" id="DockStringer"]
+material = SubResource("Material_dock_beam")
+size = Vector3(0.22, 0.26, 8.5)
 
 [sub_resource type="BoxMesh" id="Mesh_dock"]
 material = SubResource("Material_dock")
@@ -156,6 +185,22 @@ shape = SubResource("Shape_post")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, -0.75, -3.45)
 shape = SubResource("Shape_post")
 
+[node name="StringerLeft" type="MeshInstance3D" parent="Dock"]
+position = Vector3(-1.17, -0.22, 0)
+mesh = SubResource("DockStringer")
+
+[node name="StringerRight" type="MeshInstance3D" parent="Dock"]
+position = Vector3(1.17, -0.22, 0)
+mesh = SubResource("DockStringer")
+
+[node name="MiddlePostLeft" type="MeshInstance3D" parent="Dock"]
+position = Vector3(-1.17, -1.1, -1.1)
+mesh = SubResource("Mesh_post")
+
+[node name="MiddlePostRight" type="MeshInstance3D" parent="Dock"]
+position = Vector3(1.17, -1.1, -1.1)
+mesh = SubResource("Mesh_post")
+
 [node name="Trees" type="Node3D" parent="."]
 
 [node name="Tree01" parent="Trees" instance=ExtResource("3_tree")]
@@ -182,6 +227,166 @@ transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, -28, 0.5, 27)
 [node name="Tree08" parent="Trees" instance=ExtResource("3_tree")]
 transform = Transform3D(1.05, 0, 0, 0, 1.05, 0, 0, 0, 1.05, 27, 0.4, 29)
 
+[node name="Pine01" parent="Trees" instance=ExtResource("3_tree")]
+position = Vector3(-37.99, -0.22, -23.62)
+rotation = Vector3(0, 1.62, 0)
+scale = Vector3(1.17, 1.22, 1.17)
+
+[node name="Pine02" parent="Trees" instance=ExtResource("3_tree")]
+position = Vector3(-30.13, -0.22, -21.39)
+rotation = Vector3(0, 4.37, 0)
+scale = Vector3(1.11, 0.85, 1.11)
+
+[node name="Pine03" parent="Trees" instance=ExtResource("3_tree")]
+position = Vector3(-24.39, -0.22, -21.82)
+rotation = Vector3(0, 1.10, 0)
+scale = Vector3(1.13, 0.88, 1.13)
+
+[node name="Pine04" parent="Trees" instance=ExtResource("3_tree")]
+position = Vector3(-19.24, -0.22, -20.09)
+rotation = Vector3(0, 1.10, 0)
+scale = Vector3(0.96, 1.29, 0.96)
+
+[node name="Pine05" parent="Trees" instance=ExtResource("3_tree")]
+position = Vector3(-13.19, -0.22, -20.56)
+rotation = Vector3(0, 0.64, 0)
+scale = Vector3(0.95, 0.86, 0.95)
+
+[node name="Pine06" parent="Trees" instance=ExtResource("3_tree")]
+position = Vector3(-10.14, -0.22, -22.83)
+rotation = Vector3(0, 1.61, 0)
+scale = Vector3(1.04, 1.31, 1.04)
+
+[node name="Pine07" parent="Trees" instance=ExtResource("3_tree")]
+position = Vector3(-2.62, -0.22, -23.33)
+rotation = Vector3(0, 5.66, 0)
+scale = Vector3(1.00, 1.23, 1.00)
+
+[node name="Pine08" parent="Trees" instance=ExtResource("3_tree")]
+position = Vector3(2.32, -0.22, -20.18)
+rotation = Vector3(0, 0.01, 0)
+scale = Vector3(0.83, 1.31, 0.83)
+
+[node name="Pine09" parent="Trees" instance=ExtResource("3_tree")]
+position = Vector3(5.87, -0.22, -22.54)
+rotation = Vector3(0, 2.57, 0)
+scale = Vector3(0.97, 0.78, 0.97)
+
+[node name="Pine10" parent="Trees" instance=ExtResource("3_tree")]
+position = Vector3(11.57, -0.22, -21.32)
+rotation = Vector3(0, 1.97, 0)
+scale = Vector3(0.80, 1.26, 0.80)
+
+[node name="Pine11" parent="Trees" instance=ExtResource("3_tree")]
+position = Vector3(16.13, -0.22, -22.79)
+rotation = Vector3(0, 5.49, 0)
+scale = Vector3(1.07, 1.06, 1.07)
+
+[node name="Pine12" parent="Trees" instance=ExtResource("3_tree")]
+position = Vector3(19.58, -0.22, -22.41)
+rotation = Vector3(0, 0.68, 0)
+scale = Vector3(1.19, 0.74, 1.19)
+
+[node name="Pine13" parent="Trees" instance=ExtResource("3_tree")]
+position = Vector3(26.70, -0.22, -20.08)
+rotation = Vector3(0, 4.35, 0)
+scale = Vector3(0.83, 0.85, 0.83)
+
+[node name="Pine14" parent="Trees" instance=ExtResource("3_tree")]
+position = Vector3(34.80, -0.22, -23.48)
+rotation = Vector3(0, 1.51, 0)
+scale = Vector3(0.88, 1.01, 0.88)
+
+[node name="Pine15" parent="Trees" instance=ExtResource("3_tree")]
+position = Vector3(40.95, -0.22, -23.64)
+rotation = Vector3(0, 1.38, 0)
+scale = Vector3(1.03, 0.93, 1.03)
+
+[node name="Pine16" parent="Trees" instance=ExtResource("3_tree")]
+position = Vector3(-40.13, -0.22, -30.74)
+rotation = Vector3(0, 4.12, 0)
+scale = Vector3(0.92, 1.38, 0.92)
+
+[node name="Pine17" parent="Trees" instance=ExtResource("3_tree")]
+position = Vector3(-32.84, -0.22, -30.09)
+rotation = Vector3(0, 4.64, 0)
+scale = Vector3(0.84, 1.15, 0.84)
+
+[node name="Pine18" parent="Trees" instance=ExtResource("3_tree")]
+position = Vector3(-27.45, -0.22, -31.97)
+rotation = Vector3(0, 1.47, 0)
+scale = Vector3(0.81, 1.26, 0.81)
+
+[node name="Pine19" parent="Trees" instance=ExtResource("3_tree")]
+position = Vector3(-25.56, -0.22, -31.71)
+rotation = Vector3(0, 5.78, 0)
+scale = Vector3(1.12, 1.09, 1.12)
+
+[node name="Pine20" parent="Trees" instance=ExtResource("3_tree")]
+position = Vector3(-18.12, -0.22, -30.07)
+rotation = Vector3(0, 1.05, 0)
+scale = Vector3(0.94, 0.95, 0.94)
+
+[node name="Pine21" parent="Trees" instance=ExtResource("3_tree")]
+position = Vector3(-12.64, -0.22, -30.37)
+rotation = Vector3(0, 3.43, 0)
+scale = Vector3(0.99, 1.00, 0.99)
+
+[node name="Pine22" parent="Trees" instance=ExtResource("3_tree")]
+position = Vector3(-7.87, -0.22, -29.41)
+rotation = Vector3(0, 4.83, 0)
+scale = Vector3(1.00, 1.18, 1.00)
+
+[node name="Pine23" parent="Trees" instance=ExtResource("3_tree")]
+position = Vector3(-3.65, -0.22, -29.87)
+rotation = Vector3(0, 4.18, 0)
+scale = Vector3(0.88, 0.82, 0.88)
+
+[node name="Pine24" parent="Trees" instance=ExtResource("3_tree")]
+position = Vector3(1.69, -0.22, -28.66)
+rotation = Vector3(0, 0.05, 0)
+scale = Vector3(0.91, 1.01, 0.91)
+
+[node name="Pine25" parent="Trees" instance=ExtResource("3_tree")]
+position = Vector3(6.27, -0.22, -29.76)
+rotation = Vector3(0, 5.64, 0)
+scale = Vector3(0.90, 1.18, 0.90)
+
+[node name="Pine26" parent="Trees" instance=ExtResource("3_tree")]
+position = Vector3(10.77, -0.22, -29.52)
+rotation = Vector3(0, 1.36, 0)
+scale = Vector3(1.04, 1.10, 1.04)
+
+[node name="Pine27" parent="Trees" instance=ExtResource("3_tree")]
+position = Vector3(14.46, -0.22, -28.04)
+rotation = Vector3(0, 5.30, 0)
+scale = Vector3(1.14, 1.39, 1.14)
+
+[node name="Pine28" parent="Trees" instance=ExtResource("3_tree")]
+position = Vector3(19.80, -0.22, -31.35)
+rotation = Vector3(0, 4.40, 0)
+scale = Vector3(0.96, 1.17, 0.96)
+
+[node name="Pine29" parent="Trees" instance=ExtResource("3_tree")]
+position = Vector3(26.57, -0.22, -30.14)
+rotation = Vector3(0, 2.30, 0)
+scale = Vector3(0.89, 1.14, 0.89)
+
+[node name="Pine30" parent="Trees" instance=ExtResource("3_tree")]
+position = Vector3(31.54, -0.22, -31.36)
+rotation = Vector3(0, 6.22, 0)
+scale = Vector3(1.14, 0.77, 1.14)
+
+[node name="Pine31" parent="Trees" instance=ExtResource("3_tree")]
+position = Vector3(37.50, -0.22, -29.31)
+rotation = Vector3(0, 3.81, 0)
+scale = Vector3(1.05, 0.86, 1.05)
+
+[node name="Pine32" parent="Trees" instance=ExtResource("3_tree")]
+position = Vector3(40.83, -0.22, -29.61)
+rotation = Vector3(0, 4.05, 0)
+scale = Vector3(0.82, 1.28, 0.82)
+
 [node name="Rocks" type="Node3D" parent="."]
 
 [node name="Rock01" parent="Rocks" instance=ExtResource("4_rock")]
@@ -198,6 +403,9 @@ transform = Transform3D(0.7, 0, 0, 0, 0.55, 0, 0, 0, 0.85, 17, -0.2, 16)
 
 [node name="Shop" parent="." instance=ExtResource("shop")]
 position = Vector3(8, 0, 26)
+
+[node name="FishMarket" parent="." instance=ExtResource("fish_market")]
+position = Vector3(-8, 0, 26)
 
 [node name="PlayerSpawn" type="Marker3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 26)
