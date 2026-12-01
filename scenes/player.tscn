@@ -5,11 +5,11 @@
 [ext_resource type="Script" uid="uid://begayj0omo2" path="res://scripts/inventory/inventory_ui.gd" id="3_dqkch"]
 [ext_resource type="Resource" uid="uid://ddyal3h2uq40y" path="res://data/equipment/lines/starter_mono_line.tres" id="3_fjrip"]
 [ext_resource type="Script" uid="uid://l006pwvfocv1" path="res://scripts/inventory/fishing_inventory.gd" id="3_qhqgy"]
-[ext_resource type="PackedScene" uid="uid://bo4iwet5vu1cl" path="res://scenes/equipment/float_rod.tscn" id="4_3v2ag"]
+[ext_resource type="PackedScene" uid="uid://qpn35j6h5e3o" path="res://scenes/equipment/rod_view.tscn" id="4_f1ej7"]
 [ext_resource type="PackedScene" uid="uid://ddxnwf2ro24vm" path="res://scenes/ui/fish_card.tscn" id="4_qlg0r"]
 [ext_resource type="Script" uid="uid://o31av825fcqy" path="res://scripts/equipment/fishing_loadout.gd" id="6_tuyoq"]
 [ext_resource type="Script" uid="uid://umhwbr0flmhw" path="res://scripts/economy/wallet.gd" id="8_smehm"]
-[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="9_pause"]
+[ext_resource type="PackedScene" uid="uid://fw0yq7x77yie" path="res://scenes/ui/pause_menu.tscn" id="9_pause"]
 [ext_resource type="Script" uid="uid://mv0mh31xg1kq" path="res://scripts/ui/cast_charge_ring.gd" id="10_jej6c"]
 [ext_resource type="PackedScene" uid="uid://2ent5c5yaglk" path="res://scenes/ui/game_hud.tscn" id="11_f1ej7"]
 [ext_resource type="PackedScene" path="res://scenes/ui/line_catalog.tscn" id="catalog"]
@@ -125,19 +125,18 @@ shape = SubResource("CapsuleShape3D_8vrlf")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)
 
 [node name="SpringArm3D" type="SpringArm3D" parent="CameraPivot" unique_id=1451221956]
-transform = Transform3D(1, 0, 0, 0, 0.9848077, 0.17364818, 0, -0.17364818, 0.9848077, 0, 0, 0)
-spring_length = 4.0
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
+spring_length = 0.0
 
 [node name="Camera3D" type="Camera3D" parent="CameraPivot/SpringArm3D" unique_id=1400128881]
-current = true
 
 [node name="CastOrigin" type="Marker3D" parent="CameraPivot" unique_id=1998034374]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1)
 
 [node name="RodSocket" type="Node3D" parent="CameraPivot" unique_id=848993475]
-transform = Transform3D(0.99026805, -0.13236149, 0.043006852, 0, 0.30901697, 0.95105654, -0.1391731, -0.9418009, 0.30600965, 0.28, -0.25, -0.45)
+transform = Transform3D(0.9999253, 0.012217001, 0, -0.0031619926, 0.25879976, 0.9659258, 0.011800716, -0.96585375, 0.25881907, 0.36, -0.32, -0.55)
 
-[node name="FloatRod" parent="CameraPivot/RodSocket" unique_id=1747628541 instance=ExtResource("4_3v2ag")]
+[node name="RodView" parent="CameraPivot/RodSocket" unique_id=661026180 instance=ExtResource("4_f1ej7")]
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=1682347772]
 

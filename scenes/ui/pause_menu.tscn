@@ -1,7 +1,7 @@
-[gd_scene load_steps=13 format=3]
+[gd_scene format=3 uid="uid://fw0yq7x77yie"]
 
-[ext_resource type="Script" path="res://scripts/ui/pause_menu.gd" id="1_script"]
-[ext_resource type="Theme" path="res://assets/ui/graphite_theme.tres" id="2_theme"]
+[ext_resource type="Script" uid="uid://bc8qgogk28ie4" path="res://scripts/ui/pause_menu.gd" id="1_script"]
+[ext_resource type="Theme" uid="uid://ba6l1qsgmjec" path="res://assets/ui/graphite_theme.tres" id="2_theme"]
 
 [sub_resource type="StyleBoxEmpty" id="Style_clear"]
 
@@ -12,15 +12,15 @@ corner_radius_top_right = 24
 corner_radius_bottom_right = 24
 corner_radius_bottom_left = 24
 
-[sub_resource type="StyleBoxFlat" id="Style_location"]
-bg_color = Color(0.16, 0.17, 0.16, 1)
+[sub_resource type="StyleBoxFlat" id="Style_tile"]
+bg_color = Color(0.24, 0.25, 0.24, 1)
 corner_radius_top_left = 3
 corner_radius_top_right = 3
 corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
 
-[sub_resource type="StyleBoxFlat" id="Style_tile"]
-bg_color = Color(0.24, 0.25, 0.24, 1)
+[sub_resource type="StyleBoxFlat" id="Style_pressed"]
+bg_color = Color(0.18, 0.2, 0.19, 1)
 corner_radius_top_left = 3
 corner_radius_top_right = 3
 corner_radius_bottom_right = 3
@@ -33,15 +33,27 @@ corner_radius_top_right = 3
 corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
 
-[sub_resource type="StyleBoxFlat" id="Style_pressed"]
-bg_color = Color(0.18, 0.20, 0.19, 1)
+[sub_resource type="StyleBoxFlat" id="Style_disabled"]
+bg_color = Color(0.18, 0.19, 0.18, 1)
 corner_radius_top_left = 3
 corner_radius_top_right = 3
 corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
 
-[sub_resource type="StyleBoxFlat" id="Style_disabled"]
-bg_color = Color(0.18, 0.19, 0.18, 1)
+[sub_resource type="StyleBoxFlat" id="Style_focus"]
+bg_color = Color(0, 0, 0, 0)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.73, 0.76, 0.69, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="Style_location"]
+bg_color = Color(0.16, 0.17, 0.16, 1)
 corner_radius_top_left = 3
 corner_radius_top_right = 3
 corner_radius_bottom_right = 3
@@ -61,22 +73,10 @@ corner_radius_top_right = 3
 corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
 
-[sub_resource type="StyleBoxFlat" id="Style_focus"]
-bg_color = Color(0, 0, 0, 0)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.73, 0.76, 0.69, 1)
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_right = 3
-corner_radius_bottom_left = 3
-
-[node name="PauseMenu" type="Control"]
+[node name="PauseMenu" type="Control" unique_id=144393996]
 process_mode = 3
-z_index = 10
 visible = false
+z_index = 10
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -86,7 +86,7 @@ grow_vertical = 2
 theme = ExtResource("2_theme")
 script = ExtResource("1_script")
 
-[node name="Background" type="ColorRect" parent="."]
+[node name="Background" type="ColorRect" parent="." unique_id=139155271]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -96,7 +96,7 @@ grow_vertical = 2
 mouse_filter = 1
 color = Color(0.085, 0.09, 0.087, 1)
 
-[node name="Center" type="CenterContainer" parent="."]
+[node name="Center" type="CenterContainer" parent="." unique_id=1284273745]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -104,34 +104,33 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="MenuRoot" type="VBoxContainer" parent="Center"]
-custom_minimum_size = Vector2(0, 0)
+[node name="MenuRoot" type="VBoxContainer" parent="Center" unique_id=103411458]
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="Header" type="PanelContainer" parent="Center/MenuRoot"]
+[node name="Header" type="PanelContainer" parent="Center/MenuRoot" unique_id=458039734]
 custom_minimum_size = Vector2(0, 53)
 layout_mode = 2
 theme_override_styles/panel = SubResource("Style_clear")
 
-[node name="Margin" type="MarginContainer" parent="Center/MenuRoot/Header"]
+[node name="Margin" type="MarginContainer" parent="Center/MenuRoot/Header" unique_id=863006655]
 layout_mode = 2
 theme_override_constants/margin_left = 18
 theme_override_constants/margin_top = 0
 theme_override_constants/margin_right = 18
 theme_override_constants/margin_bottom = 0
 
-[node name="Row" type="HBoxContainer" parent="Center/MenuRoot/Header/Margin"]
+[node name="Row" type="HBoxContainer" parent="Center/MenuRoot/Header/Margin" unique_id=2007526261]
 layout_mode = 2
 theme_override_constants/separation = 14
 
-[node name="Avatar" type="PanelContainer" parent="Center/MenuRoot/Header/Margin/Row"]
+[node name="Avatar" type="PanelContainer" parent="Center/MenuRoot/Header/Margin/Row" unique_id=804469718]
 custom_minimum_size = Vector2(48, 48)
-size_flags_vertical = 4
 layout_mode = 2
+size_flags_vertical = 4
 theme_override_styles/panel = SubResource("Style_avatar")
 
-[node name="Letter" type="Label" parent="Center/MenuRoot/Header/Margin/Row/Avatar"]
+[node name="Letter" type="Label" parent="Center/MenuRoot/Header/Margin/Row/Avatar" unique_id=2027074981]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.12, 0.105, 0.08, 1)
 theme_override_font_sizes/font_size = 27
@@ -139,250 +138,256 @@ text = "Р"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Profile" type="VBoxContainer" parent="Center/MenuRoot/Header/Margin/Row"]
+[node name="Profile" type="VBoxContainer" parent="Center/MenuRoot/Header/Margin/Row" unique_id=941957608]
 layout_mode = 2
 theme_override_constants/separation = 0
 alignment = 1
 
-[node name="Name" type="Label" parent="Center/MenuRoot/Header/Margin/Row/Profile"]
+[node name="Name" type="Label" parent="Center/MenuRoot/Header/Margin/Row/Profile" unique_id=1206715937]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.95, 0.93, 0.89, 1)
 theme_override_font_sizes/font_size = 19
 text = "Рыболов"
 
-[node name="Level" type="Label" parent="Center/MenuRoot/Header/Margin/Row/Profile"]
+[node name="Level" type="Label" parent="Center/MenuRoot/Header/Margin/Row/Profile" unique_id=1183028594]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.76, 0.58, 0.33, 1)
 theme_override_font_sizes/font_size = 14
 text = "Уровень 1"
 
-[node name="Spacer" type="Control" parent="Center/MenuRoot/Header/Margin/Row"]
+[node name="Spacer" type="Control" parent="Center/MenuRoot/Header/Margin/Row" unique_id=1319106842]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="Currency" type="VBoxContainer" parent="Center/MenuRoot/Header/Margin/Row"]
+[node name="Currency" type="VBoxContainer" parent="Center/MenuRoot/Header/Margin/Row" unique_id=1731196404]
 layout_mode = 2
 alignment = 1
 
-[node name="Caption" type="Label" parent="Center/MenuRoot/Header/Margin/Row/Currency"]
+[node name="Caption" type="Label" parent="Center/MenuRoot/Header/Margin/Row/Currency" unique_id=1310993202]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.54, 0.55, 0.55, 1)
 theme_override_font_sizes/font_size = 12
 text = "СЕРЕБРО"
 horizontal_alignment = 2
 
-[node name="Balance" type="Label" parent="Center/MenuRoot/Header/Margin/Row/Currency"]
+[node name="Balance" type="Label" parent="Center/MenuRoot/Header/Margin/Row/Currency" unique_id=562805001]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.93, 0.7, 0.27, 1)
 theme_override_font_sizes/font_size = 19
 text = "—"
 horizontal_alignment = 2
 
-[node name="Pages" type="TabContainer" parent="Center/MenuRoot"]
+[node name="Pages" type="TabContainer" parent="Center/MenuRoot" unique_id=318073995]
 layout_mode = 2
-tabs_visible = false
 theme_override_styles/panel = SubResource("Style_clear")
+current_tab = 0
+tabs_visible = false
 
-[node name="Dashboard" type="HBoxContainer" parent="Center/MenuRoot/Pages"]
+[node name="Dashboard" type="HBoxContainer" parent="Center/MenuRoot/Pages" unique_id=136936061]
 layout_mode = 2
 theme_override_constants/separation = 12
+metadata/_tab_index = 0
 
-[node name="Tiles" type="GridContainer" parent="Center/MenuRoot/Pages/Dashboard"]
+[node name="Tiles" type="GridContainer" parent="Center/MenuRoot/Pages/Dashboard" unique_id=927274387]
 layout_mode = 2
 theme_override_constants/h_separation = 7
 theme_override_constants/v_separation = 7
 columns = 3
 
-[node name="ContinueButton" type="Button" parent="Center/MenuRoot/Pages/Dashboard/Tiles"]
+[node name="ContinueButton" type="Button" parent="Center/MenuRoot/Pages/Dashboard/Tiles" unique_id=1570537891]
 custom_minimum_size = Vector2(102, 88)
 layout_mode = 2
 mouse_default_cursor_shape = 2
+theme_override_colors/font_disabled_color = Color(0.55, 0.55, 0.54, 1)
+theme_override_font_sizes/font_size = 12
 theme_override_styles/normal = SubResource("Style_tile")
-theme_override_styles/hover = SubResource("Style_hover")
 theme_override_styles/pressed = SubResource("Style_pressed")
+theme_override_styles/hover = SubResource("Style_hover")
 theme_override_styles/disabled = SubResource("Style_disabled")
 theme_override_styles/focus = SubResource("Style_focus")
-theme_override_font_sizes/font_size = 12
-theme_override_colors/font_disabled_color = Color(0.55, 0.55, 0.54, 1)
-text = "\n\nПродолжить"
+text = "
 
-[node name="Icon" type="Label" parent="Center/MenuRoot/Pages/Dashboard/Tiles/ContinueButton"]
+Продолжить"
+
+[node name="Icon" type="Label" parent="Center/MenuRoot/Pages/Dashboard/Tiles/ContinueButton" unique_id=1233367620]
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
 offset_top = 11.0
 offset_bottom = 44.0
 grow_horizontal = 2
-mouse_filter = 2
 theme_override_colors/font_color = Color(0.83, 0.84, 0.81, 1)
 theme_override_font_sizes/font_size = 27
 text = "▶"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="KeepnetButton" type="Button" parent="Center/MenuRoot/Pages/Dashboard/Tiles"]
+[node name="KeepnetButton" type="Button" parent="Center/MenuRoot/Pages/Dashboard/Tiles" unique_id=224752024]
 custom_minimum_size = Vector2(102, 88)
 layout_mode = 2
 mouse_default_cursor_shape = 2
+theme_override_colors/font_disabled_color = Color(0.55, 0.55, 0.54, 1)
+theme_override_font_sizes/font_size = 12
 theme_override_styles/normal = SubResource("Style_tile")
-theme_override_styles/hover = SubResource("Style_hover")
 theme_override_styles/pressed = SubResource("Style_pressed")
+theme_override_styles/hover = SubResource("Style_hover")
 theme_override_styles/disabled = SubResource("Style_disabled")
 theme_override_styles/focus = SubResource("Style_focus")
-theme_override_font_sizes/font_size = 12
-theme_override_colors/font_disabled_color = Color(0.55, 0.55, 0.54, 1)
-text = "\n\nСадок"
+text = "
 
-[node name="Icon" type="Label" parent="Center/MenuRoot/Pages/Dashboard/Tiles/KeepnetButton"]
+Садок"
+
+[node name="Icon" type="Label" parent="Center/MenuRoot/Pages/Dashboard/Tiles/KeepnetButton" unique_id=815106532]
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
 offset_top = 11.0
 offset_bottom = 44.0
 grow_horizontal = 2
-mouse_filter = 2
 theme_override_colors/font_color = Color(0.83, 0.84, 0.81, 1)
 theme_override_font_sizes/font_size = 27
 text = "≋"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="EquipmentButton" type="Button" parent="Center/MenuRoot/Pages/Dashboard/Tiles"]
+[node name="EquipmentButton" type="Button" parent="Center/MenuRoot/Pages/Dashboard/Tiles" unique_id=1588927148]
 custom_minimum_size = Vector2(102, 88)
 layout_mode = 2
-mouse_default_cursor_shape = 0
-disabled = true
 tooltip_text = "Скоро"
+theme_override_colors/font_disabled_color = Color(0.55, 0.55, 0.54, 1)
+theme_override_font_sizes/font_size = 12
 theme_override_styles/normal = SubResource("Style_tile")
-theme_override_styles/hover = SubResource("Style_hover")
 theme_override_styles/pressed = SubResource("Style_pressed")
+theme_override_styles/hover = SubResource("Style_hover")
 theme_override_styles/disabled = SubResource("Style_disabled")
 theme_override_styles/focus = SubResource("Style_focus")
-theme_override_font_sizes/font_size = 12
-theme_override_colors/font_disabled_color = Color(0.55, 0.55, 0.54, 1)
-text = "\n\nСнаряжение"
+disabled = true
+text = "
 
-[node name="Icon" type="Label" parent="Center/MenuRoot/Pages/Dashboard/Tiles/EquipmentButton"]
+Снаряжение"
+
+[node name="Icon" type="Label" parent="Center/MenuRoot/Pages/Dashboard/Tiles/EquipmentButton" unique_id=879140255]
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
 offset_top = 11.0
 offset_bottom = 44.0
 grow_horizontal = 2
-mouse_filter = 2
 theme_override_colors/font_color = Color(0.47, 0.47, 0.46, 1)
 theme_override_font_sizes/font_size = 27
 text = "⚒"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="LocationButton" type="Button" parent="Center/MenuRoot/Pages/Dashboard/Tiles"]
+[node name="LocationButton" type="Button" parent="Center/MenuRoot/Pages/Dashboard/Tiles" unique_id=471384786]
 custom_minimum_size = Vector2(102, 88)
 layout_mode = 2
 mouse_default_cursor_shape = 2
+theme_override_colors/font_disabled_color = Color(0.55, 0.55, 0.54, 1)
+theme_override_font_sizes/font_size = 12
 theme_override_styles/normal = SubResource("Style_tile")
-theme_override_styles/hover = SubResource("Style_hover")
 theme_override_styles/pressed = SubResource("Style_pressed")
+theme_override_styles/hover = SubResource("Style_hover")
 theme_override_styles/disabled = SubResource("Style_disabled")
 theme_override_styles/focus = SubResource("Style_focus")
-theme_override_font_sizes/font_size = 12
-theme_override_colors/font_disabled_color = Color(0.55, 0.55, 0.54, 1)
-text = "\n\nЛокации"
+text = "
 
-[node name="Icon" type="Label" parent="Center/MenuRoot/Pages/Dashboard/Tiles/LocationButton"]
+Локации"
+
+[node name="Icon" type="Label" parent="Center/MenuRoot/Pages/Dashboard/Tiles/LocationButton" unique_id=219703008]
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
 offset_top = 11.0
 offset_bottom = 44.0
 grow_horizontal = 2
-mouse_filter = 2
 theme_override_colors/font_color = Color(0.83, 0.84, 0.81, 1)
 theme_override_font_sizes/font_size = 27
 text = "◇"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="SettingsButton" type="Button" parent="Center/MenuRoot/Pages/Dashboard/Tiles"]
+[node name="SettingsButton" type="Button" parent="Center/MenuRoot/Pages/Dashboard/Tiles" unique_id=843347551]
 custom_minimum_size = Vector2(102, 88)
 layout_mode = 2
 mouse_default_cursor_shape = 2
+theme_override_colors/font_disabled_color = Color(0.55, 0.55, 0.54, 1)
+theme_override_font_sizes/font_size = 12
 theme_override_styles/normal = SubResource("Style_tile")
-theme_override_styles/hover = SubResource("Style_hover")
 theme_override_styles/pressed = SubResource("Style_pressed")
+theme_override_styles/hover = SubResource("Style_hover")
 theme_override_styles/disabled = SubResource("Style_disabled")
 theme_override_styles/focus = SubResource("Style_focus")
-theme_override_font_sizes/font_size = 12
-theme_override_colors/font_disabled_color = Color(0.55, 0.55, 0.54, 1)
-text = "\n\nНастройки"
+text = "
 
-[node name="Icon" type="Label" parent="Center/MenuRoot/Pages/Dashboard/Tiles/SettingsButton"]
+Настройки"
+
+[node name="Icon" type="Label" parent="Center/MenuRoot/Pages/Dashboard/Tiles/SettingsButton" unique_id=207347068]
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
 offset_top = 11.0
 offset_bottom = 44.0
 grow_horizontal = 2
-mouse_filter = 2
 theme_override_colors/font_color = Color(0.83, 0.84, 0.81, 1)
 theme_override_font_sizes/font_size = 27
 text = "⚙"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="StatsButton" type="Button" parent="Center/MenuRoot/Pages/Dashboard/Tiles"]
+[node name="StatsButton" type="Button" parent="Center/MenuRoot/Pages/Dashboard/Tiles" unique_id=2021385125]
 custom_minimum_size = Vector2(102, 88)
 layout_mode = 2
-mouse_default_cursor_shape = 0
-disabled = true
 tooltip_text = "Скоро"
+theme_override_colors/font_disabled_color = Color(0.55, 0.55, 0.54, 1)
+theme_override_font_sizes/font_size = 12
 theme_override_styles/normal = SubResource("Style_tile")
-theme_override_styles/hover = SubResource("Style_hover")
 theme_override_styles/pressed = SubResource("Style_pressed")
+theme_override_styles/hover = SubResource("Style_hover")
 theme_override_styles/disabled = SubResource("Style_disabled")
 theme_override_styles/focus = SubResource("Style_focus")
-theme_override_font_sizes/font_size = 12
-theme_override_colors/font_disabled_color = Color(0.55, 0.55, 0.54, 1)
-text = "\n\nСтатистика"
+disabled = true
+text = "
 
-[node name="Icon" type="Label" parent="Center/MenuRoot/Pages/Dashboard/Tiles/StatsButton"]
+Статистика"
+
+[node name="Icon" type="Label" parent="Center/MenuRoot/Pages/Dashboard/Tiles/StatsButton" unique_id=1005847930]
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
 offset_top = 11.0
 offset_bottom = 44.0
 grow_horizontal = 2
-mouse_filter = 2
 theme_override_colors/font_color = Color(0.47, 0.47, 0.46, 1)
 theme_override_font_sizes/font_size = 27
 text = "▥"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Side" type="VBoxContainer" parent="Center/MenuRoot/Pages/Dashboard"]
+[node name="Side" type="VBoxContainer" parent="Center/MenuRoot/Pages/Dashboard" unique_id=818257748]
 layout_mode = 2
 theme_override_constants/separation = 7
 
-[node name="LocationCard" type="PanelContainer" parent="Center/MenuRoot/Pages/Dashboard/Side"]
+[node name="LocationCard" type="PanelContainer" parent="Center/MenuRoot/Pages/Dashboard/Side" unique_id=331708195]
 custom_minimum_size = Vector2(320, 88)
-layout_mode = 2
 clip_contents = true
+layout_mode = 2
 theme_override_styles/panel = SubResource("Style_location")
 
-[node name="LocationPreview" type="TextureRect" parent="Center/MenuRoot/Pages/Dashboard/Side/LocationCard"]
+[node name="LocationPreview" type="TextureRect" parent="Center/MenuRoot/Pages/Dashboard/Side/LocationCard" unique_id=1741730397]
 layout_mode = 2
 mouse_filter = 2
 expand_mode = 1
 stretch_mode = 6
 
-[node name="Shade" type="ColorRect" parent="Center/MenuRoot/Pages/Dashboard/Side/LocationCard"]
+[node name="Shade" type="ColorRect" parent="Center/MenuRoot/Pages/Dashboard/Side/LocationCard" unique_id=622165938]
 custom_minimum_size = Vector2(0, 27)
 layout_mode = 2
 size_flags_vertical = 8
 mouse_filter = 2
 color = Color(0.07, 0.08, 0.08, 0.82)
 
-[node name="LocationName" type="Label" parent="Center/MenuRoot/Pages/Dashboard/Side/LocationCard"]
+[node name="LocationName" type="Label" parent="Center/MenuRoot/Pages/Dashboard/Side/LocationCard" unique_id=801376220]
 custom_minimum_size = Vector2(0, 27)
 layout_mode = 2
 size_flags_vertical = 8
@@ -390,129 +395,131 @@ theme_override_font_sizes/font_size = 14
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Bottom" type="HBoxContainer" parent="Center/MenuRoot/Pages/Dashboard/Side"]
+[node name="Bottom" type="HBoxContainer" parent="Center/MenuRoot/Pages/Dashboard/Side" unique_id=404982925]
 layout_mode = 2
 theme_override_constants/separation = 7
 
-[node name="Clock" type="PanelContainer" parent="Center/MenuRoot/Pages/Dashboard/Side/Bottom"]
+[node name="Clock" type="PanelContainer" parent="Center/MenuRoot/Pages/Dashboard/Side/Bottom" unique_id=1964927828]
 custom_minimum_size = Vector2(102, 88)
 layout_mode = 2
 theme_override_styles/panel = SubResource("Style_tile")
 
-[node name="SessionInfo" type="Label" parent="Center/MenuRoot/Pages/Dashboard/Side/Bottom/Clock"]
+[node name="SessionInfo" type="Label" parent="Center/MenuRoot/Pages/Dashboard/Side/Bottom/Clock" unique_id=667777395]
 layout_mode = 2
 theme_override_font_sizes/font_size = 16
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="MainMenuButton" type="Button" parent="Center/MenuRoot/Pages/Dashboard/Side/Bottom"]
+[node name="MainMenuButton" type="Button" parent="Center/MenuRoot/Pages/Dashboard/Side/Bottom" unique_id=1191445797]
 custom_minimum_size = Vector2(102, 88)
 layout_mode = 2
 mouse_default_cursor_shape = 2
+theme_override_colors/font_disabled_color = Color(0.55, 0.55, 0.54, 1)
+theme_override_font_sizes/font_size = 12
 theme_override_styles/normal = SubResource("Style_tile")
-theme_override_styles/hover = SubResource("Style_hover")
 theme_override_styles/pressed = SubResource("Style_pressed")
+theme_override_styles/hover = SubResource("Style_hover")
 theme_override_styles/disabled = SubResource("Style_disabled")
 theme_override_styles/focus = SubResource("Style_focus")
-theme_override_font_sizes/font_size = 12
-theme_override_colors/font_disabled_color = Color(0.55, 0.55, 0.54, 1)
-text = "\n\nГлавное меню"
+text = "
 
-[node name="Icon" type="Label" parent="Center/MenuRoot/Pages/Dashboard/Side/Bottom/MainMenuButton"]
+Главное меню"
+
+[node name="Icon" type="Label" parent="Center/MenuRoot/Pages/Dashboard/Side/Bottom/MainMenuButton" unique_id=543859596]
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
 offset_top = 11.0
 offset_bottom = 44.0
 grow_horizontal = 2
-mouse_filter = 2
 theme_override_colors/font_color = Color(0.83, 0.84, 0.81, 1)
 theme_override_font_sizes/font_size = 27
 text = "⌂"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="ExitButton" type="Button" parent="Center/MenuRoot/Pages/Dashboard/Side/Bottom"]
+[node name="ExitButton" type="Button" parent="Center/MenuRoot/Pages/Dashboard/Side/Bottom" unique_id=278856878]
 custom_minimum_size = Vector2(102, 88)
 layout_mode = 2
 mouse_default_cursor_shape = 2
+theme_override_colors/font_disabled_color = Color(0.55, 0.55, 0.54, 1)
+theme_override_font_sizes/font_size = 12
 theme_override_styles/normal = SubResource("Style_exit")
-theme_override_styles/hover = SubResource("Style_exit_hover")
 theme_override_styles/pressed = SubResource("Style_pressed")
+theme_override_styles/hover = SubResource("Style_exit_hover")
 theme_override_styles/disabled = SubResource("Style_disabled")
 theme_override_styles/focus = SubResource("Style_focus")
-theme_override_font_sizes/font_size = 12
-theme_override_colors/font_disabled_color = Color(0.55, 0.55, 0.54, 1)
-text = "\n\nВыход"
+text = "
 
-[node name="Icon" type="Label" parent="Center/MenuRoot/Pages/Dashboard/Side/Bottom/ExitButton"]
+Выход"
+
+[node name="Icon" type="Label" parent="Center/MenuRoot/Pages/Dashboard/Side/Bottom/ExitButton" unique_id=1768541561]
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
 offset_top = 11.0
 offset_bottom = 44.0
 grow_horizontal = 2
-mouse_filter = 2
 theme_override_colors/font_color = Color(0.97, 0.78, 0.72, 1)
 theme_override_font_sizes/font_size = 27
 text = "⇥"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Settings" type="PanelContainer" parent="Center/MenuRoot/Pages"]
+[node name="Settings" type="PanelContainer" parent="Center/MenuRoot/Pages" unique_id=1586126588]
 visible = false
 layout_mode = 2
 theme_override_styles/panel = SubResource("Style_location")
 metadata/_tab_index = 1
 
-[node name="Margin" type="MarginContainer" parent="Center/MenuRoot/Pages/Settings"]
+[node name="Margin" type="MarginContainer" parent="Center/MenuRoot/Pages/Settings" unique_id=1749737234]
 layout_mode = 2
 theme_override_constants/margin_left = 34
 theme_override_constants/margin_top = 26
 theme_override_constants/margin_right = 34
 theme_override_constants/margin_bottom = 26
 
-[node name="Content" type="VBoxContainer" parent="Center/MenuRoot/Pages/Settings/Margin"]
+[node name="Content" type="VBoxContainer" parent="Center/MenuRoot/Pages/Settings/Margin" unique_id=1821880092]
 layout_mode = 2
 theme_override_constants/separation = 18
 
-[node name="Title" type="Label" parent="Center/MenuRoot/Pages/Settings/Margin/Content"]
+[node name="Title" type="Label" parent="Center/MenuRoot/Pages/Settings/Margin/Content" unique_id=828263609]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.94, 0.94, 0.92, 1)
 theme_override_font_sizes/font_size = 21
 text = "Настройки"
 
-[node name="Divider" type="HSeparator" parent="Center/MenuRoot/Pages/Settings/Margin/Content"]
+[node name="Divider" type="HSeparator" parent="Center/MenuRoot/Pages/Settings/Margin/Content" unique_id=1762125845]
 layout_mode = 2
 
-[node name="VolumeRow" type="HBoxContainer" parent="Center/MenuRoot/Pages/Settings/Margin/Content"]
+[node name="VolumeRow" type="HBoxContainer" parent="Center/MenuRoot/Pages/Settings/Margin/Content" unique_id=1335561194]
 layout_mode = 2
 theme_override_constants/separation = 24
 
-[node name="Label" type="Label" parent="Center/MenuRoot/Pages/Settings/Margin/Content/VolumeRow"]
+[node name="Label" type="Label" parent="Center/MenuRoot/Pages/Settings/Margin/Content/VolumeRow" unique_id=385307651]
 custom_minimum_size = Vector2(220, 0)
 layout_mode = 2
 text = "Общая громкость"
 
-[node name="Slider" type="HSlider" parent="Center/MenuRoot/Pages/Settings/Margin/Content/VolumeRow"]
+[node name="Slider" type="HSlider" parent="Center/MenuRoot/Pages/Settings/Margin/Content/VolumeRow" unique_id=203426427]
 layout_mode = 2
 size_flags_horizontal = 3
 value = 80.0
 
-[node name="FullscreenCheck" type="CheckButton" parent="Center/MenuRoot/Pages/Settings/Margin/Content"]
+[node name="FullscreenCheck" type="CheckButton" parent="Center/MenuRoot/Pages/Settings/Margin/Content" unique_id=74474045]
 layout_mode = 2
 text = "Полноэкранный режим"
 
-[node name="Spacer" type="Control" parent="Center/MenuRoot/Pages/Settings/Margin/Content"]
+[node name="Spacer" type="Control" parent="Center/MenuRoot/Pages/Settings/Margin/Content" unique_id=1958442797]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="BackButton" type="Button" parent="Center/MenuRoot/Pages/Settings/Margin/Content"]
+[node name="BackButton" type="Button" parent="Center/MenuRoot/Pages/Settings/Margin/Content" unique_id=1285813659]
 custom_minimum_size = Vector2(0, 38)
 layout_mode = 2
 text = "←  Назад к плиткам"
 
-[node name="Footer" type="Label" parent="Center/MenuRoot"]
+[node name="Footer" type="Label" parent="Center/MenuRoot" unique_id=1598943056]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.46, 0.47, 0.47, 1)
 theme_override_font_sizes/font_size = 13

@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://btkh5s7hfskht"]
+
+[ext_resource type="Shader" uid="uid://owsm07inconw" path="res://shaders/rod_bend.gdshader" id="1_85jp0"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_g3uy2"]
+render_priority = 0
+shader = ExtResource("1_85jp0")
+shader_parameter/rod_length = 4.5
+shader_parameter/bend_offset = Vector2(0, 0)
+shader_parameter/rod_color = Color(0.1, 0.12, 0.11, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_doimk"]
+top_radius = 0.008
+bottom_radius = 0.025
+height = 4.5
+rings = 32
+
+[node name="StarterFloatRodModel" type="Node3D" unique_id=1747628541]
+
+[node name="Blank" type="MeshInstance3D" parent="." unique_id=987126294]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.25, 0)
+material_override = SubResource("ShaderMaterial_g3uy2")
+mesh = SubResource("CylinderMesh_doimk")
+
+[node name="RodTip" type="Marker3D" parent="." unique_id=1550593036]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.5, 0)

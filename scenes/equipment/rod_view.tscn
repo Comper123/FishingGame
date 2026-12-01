@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://qpn35j6h5e3o"]
+
+[ext_resource type="Script" uid="uid://c7qmlw0wjmukg" path="res://scripts/equipment/rod_view.gd" id="1_muun5"]
+[ext_resource type="Resource" uid="uid://b3t6wbddc5pm4" path="res://data/equipment/rods/starter_float_rod.tres" id="2_5o3nv"]
+
+[node name="RodView" type="Node3D" unique_id=661026180]
+script = ExtResource("1_muun5")
+rod_data = ExtResource("2_5o3nv")
+
+[node name="ModelRoot" type="Node3D" parent="." unique_id=1596659311]

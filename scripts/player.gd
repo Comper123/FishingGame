@@ -20,7 +20,10 @@ var cast_charge := 0.0
 
 @onready var camera_pivot: Node3D = $CameraPivot
 @onready var cast_origin: Marker3D = $CameraPivot/CastOrigin
-@onready var pole_tip := get_node_or_null("CameraPivot/RodSocket/FloatRod/TipPivot/RodTip") as Marker3D
+
+@onready var rod_view: RodView = $CameraPivot/RodSocket/RodView
+@onready var pole_tip: Marker3D = rod_view.get_line_anchor()
+
 @onready var rod_socket: Node3D = $CameraPivot/RodSocket
 @export_range(1.0, 6.0, 0.1) var landing_distance: float = 3.0      # задаёт, насколько близко рыба должна подойти к берегу.
 @export_range(0.0, 80.0, 1.0) var rod_raise_angle: float = 42.0
@@ -190,6 +193,7 @@ func _physics_process(delta: float) -> void:
 			cast_ring.show_charge(cast_charge)
 	$HUD/ShopHint.visible = not is_gameplay_blocked and _near_shop()
 	update_rod_position(delta)
+	update_rod_bend(delta)
 	update_tension_ui()
 	# Проверяем вываживание рыбы
 	if is_instance_valid(current_bobber) and current_bobber.is_fish_hooked():
@@ -250,6 +254,7 @@ func cast_bobber(power: float = 1.0) -> void:
 		return
 		
 	current_bobber = bobber_scene.instantiate() as Bobber
+	current_bobber.line_broken.connect(_on_line_broken)
 	get_tree().current_scene.add_child(current_bobber)
 	var anchor: Node3D = cast_origin
 	var line_length := cast_line_length
@@ -276,14 +281,15 @@ func retrieve_bobber() -> void:
 
 # Поимка рыбы
 func catch_fish() -> void:
-	var fish: FishData = FishCatalog.get_random_fish()
+	if not is_instance_valid(current_bobber):
+		return
+	if current_bobber.hooked_fish == null:
+		return
 	
-	var fish_weight := randf_range(fish.min_weight_kg, fish.max_weight_kg)
-	var caught_fish := CaughtFish.new(fish, fish_weight)
+	var caught_fish := CaughtFish.new(current_bobber.hooked_fish, current_bobber.hooked_fish_weight)
 	var was_added := fishing_inventory.add_fish(caught_fish)
 	if was_added:
 		show_catch_message(caught_fish.species_name, caught_fish.weight)
-		print("Рыб в инвентаре: ", fishing_inventory.get_count())
 	else:
 		show_message("Инвентарь заполнен")
 	
@@ -356,3 +362,21 @@ func update_rod_position(delta: float) -> void:
 		target_rotation += deg_to_rad(rod_raise_angle)
 		
 	rod_socket.rotation.x = move_toward(rod_socket.rotation.x, target_rotation, deg_to_rad(rod_move_speed) * delta)
+
+
+# Обрыв лески
+func _on_line_broken() -> void:
+	show_message("Леска оборвалась! Рыба ушла")
+	if is_instance_valid(current_bobber):
+		current_bobber.queue_free()
+	current_bobber = null
+
+
+func update_rod_bend(delta: float) -> void:
+	var target_postion := Vector3.ZERO
+	var load_ratio := 0.0
+	if is_instance_valid(current_bobber):
+		target_postion = current_bobber.global_position
+		var maximum_rod_force := maxf(rod_view.rod_data.maximum_load_kg * 9.81, 0.01)
+		load_ratio = (current_bobber.get_tension_force() / maximum_rod_force)
+	rod_view.update_bend(target_postion, load_ratio, delta)

@@ -20,6 +20,9 @@ func _ready() -> void:
 	play_button.pressed.connect(_on_play_button_pressed)
 	settings_button.pressed.connect(_on_settings_button_pressed)
 	exit_button.pressed.connect(_on_exit_button_pressed)
+	for page in [locations_page, settings_page]:
+		var back_button := page.get_node("BackButton") as Button
+		back_button.pressed.connect(_show_page.bind(home_page))
 
 	_create_locations_cards()
 	if GameState.open_locations_on_menu:
@@ -27,6 +30,12 @@ func _ready() -> void:
 		_show_page(locations_page)
 	else:
 		_show_page(home_page)
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_cancel") and pages.current_tab != home_page.get_index():
+		_show_page(home_page)
+		get_viewport().set_input_as_handled()
 
 
 func _create_locations_cards() -> void:
@@ -42,6 +51,16 @@ func _create_locations_cards() -> void:
 
 func _show_page(page: Control) -> void:
 	pages.current_tab = page.get_index()
+	if page == locations_page:
+		for child in locations_grid.get_children():
+			var card := child as LocationCard
+			if card != null and not card.select_button.disabled:
+				card.select_button.grab_focus()
+				return
+	elif page == settings_page:
+		settings_button.grab_focus()
+		return
+	play_button.grab_focus()
 
 
 func _on_play_button_pressed() -> void:

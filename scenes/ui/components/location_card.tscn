@@ -3,46 +3,59 @@
 [ext_resource type="Theme" uid="uid://ba6l1qsgmjec" path="res://assets/ui/graphite_theme.tres" id="1_hrwlq"]
 [ext_resource type="Script" uid="uid://dtse2au4qfbc0" path="res://scripts/ui/location_card.gd" id="2_6q7y0"]
 
+[sub_resource type="StyleBoxFlat" id="CardSurface"]
+content_margin_left = 14.0
+content_margin_top = 14.0
+content_margin_right = 14.0
+content_margin_bottom = 14.0
+bg_color = Color(0.14, 0.16, 0.15, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
 [node name="LocationCard" type="PanelContainer" unique_id=1760572650]
-custom_minimum_size = Vector2(320, 310)
+custom_minimum_size = Vector2(280, 340)
 offset_right = 40.0
 offset_bottom = 40.0
 size_flags_horizontal = 3
 theme = ExtResource("1_hrwlq")
+theme_override_styles/panel = SubResource("CardSurface")
 script = ExtResource("2_6q7y0")
 
 [node name="CardMargin" type="MarginContainer" parent="." unique_id=1312740340]
 layout_mode = 2
-theme_override_constants/margin_left = 20
-theme_override_constants/margin_top = 20
-theme_override_constants/margin_right = 20
-theme_override_constants/margin_bottom = 20
 
 [node name="CardContent" type="VBoxContainer" parent="CardMargin" unique_id=53940814]
 layout_mode = 2
-theme_override_constants/separation = 10
+theme_override_constants/separation = 4
 
 [node name="Preview" type="TextureRect" parent="CardMargin/CardContent" unique_id=2029190025]
-custom_minimum_size = Vector2(0, 140)
+custom_minimum_size = Vector2(0, 158)
 layout_mode = 2
 expand_mode = 1
 stretch_mode = 6
 
 [node name="LocationName" type="Label" parent="CardMargin/CardContent" unique_id=1668584056]
 layout_mode = 2
+theme_override_font_sizes/font_size = 21
 text = "Название локации"
 
 [node name="LocationType" type="Label" parent="CardMargin/CardContent" unique_id=253578437]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.66, 0.76, 0.65, 1)
+theme_override_font_sizes/font_size = 12
 text = "ТИП · СЛОЖНОСТЬ"
 
 [node name="LocationDescription" type="Label" parent="CardMargin/CardContent" unique_id=821189165]
 layout_mode = 2
 size_flags_vertical = 3
+theme_override_font_sizes/font_size = 12
 text = "Описание выбранного водоёма"
 autowrap_mode = 3
 
 [node name="SelectButton" type="Button" parent="CardMargin/CardContent" unique_id=1904531708]
 custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
+mouse_default_cursor_shape = 2
 text = "Выбрать"

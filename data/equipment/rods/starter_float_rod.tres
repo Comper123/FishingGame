@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="RodData" format=3 uid="uid://b3t6wbddc5pm4"]
+
+[ext_resource type="Script" uid="uid://bwfwhygx8ggll" path="res://scripts/equipment/rod_data.gd" id="1_3qy0j"]
+[ext_resource type="PackedScene" uid="uid://btkh5s7hfskht" path="res://scenes/equipment/models/rods/starter_float_rod_model.tscn" id="1_7hq0i"]
+
+[resource]
+script = ExtResource("1_3qy0j")
+model_scene = ExtResource("1_7hq0i")
+id = &"starter_float_rod"
+display_name = "Стартовое маховое удилище"
+metadata/_custom_type_script = "uid://bwfwhygx8ggll"

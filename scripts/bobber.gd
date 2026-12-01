@@ -2,13 +2,14 @@ extends RigidBody3D
 class_name Bobber
 
 signal bite_started    # событие, о котором позже сможет узнать игрок
+signal line_broken     # обрыв лески
 
 # Состояния рыбалки
 enum FishingState {
 	FLYING,     # поплавок летит или находится вне воды
 	WAITING,    # находится в воде и ждёт рыбу
 	BITE,       # рыба клюнула
-	HOOCKED     # рыба поймана
+	HOOKED     # рыба поймана
 }
 
 
@@ -23,8 +24,12 @@ enum FishingState {
 @export var bite_window_duration: float = 1.5   # Длительность поклевки
 # Леска
 @export var line_stiffness: float = 20.0       # насколько сильно леска возвращает поплавок
-@export var line_damping: float = 3.0          # гашение колебаний
+@export var line_damping: float = 10.0          # гашение колебаний
 @export var minimum_line_length: float = 1.5
+@export var end_cushion_distance: float = 0.55
+@export var fish_force_per_kg: float = 2.2
+@export var maximum_fish_force: float = 32.0
+@export var line_break_delay: float = 0.35
 
 @onready var bite_timer: Timer = $BiteTimer
 @onready var line_visual: MeshInstance3D = $LineVisual
@@ -46,6 +51,12 @@ var fishing_state: FishingState = FishingState.FLYING
 var line_mesh: ImmediateMesh
 var line_material: StandardMaterial3D
 
+var hooked_fish: FishData = null
+var hooked_fish_weight: float = 0.0
+
+var overload_time: float = 0.0
+var fight_time: float = 0.0
+
 
 func _ready() -> void:
 	default_linear_damp = linear_damp
@@ -60,7 +71,9 @@ func _process(delta: float) -> void:
 
 func _physics_process(delta: float) -> void:
 	apply_buoyancy()
-	apply_line_tension()
+	if is_fish_hooked():
+		apply_fish_resistance(delta)
+	apply_line_tension(delta)
 	
 	
 func enter_water(surface_y: float) -> void:
@@ -84,7 +97,7 @@ func exit_water() -> void:
 	
 	# Выключаем рыбалку
 	bite_timer.stop()
-	if fishing_state != FishingState.HOOCKED:
+	if fishing_state != FishingState.HOOKED:
 		fishing_state = FishingState.FLYING
 	
 	
@@ -101,12 +114,15 @@ func _on_bite_timer_timeout() -> void:
 func start_bite() -> void:
 	if not is_in_water:
 		return
+	hooked_fish = FishCatalog.get_random_fish()
+	hooked_fish_weight = randf_range(hooked_fish.min_weight_kg, hooked_fish.max_weight_kg)
+	
 	fishing_state = FishingState.BITE
 	sleeping = false
 	apply_central_impulse(Vector3.DOWN * bite_pull_speed)
 	
 	bite_started.emit()
-	print("Поклевка!")
+	print("Поклевка: %s — %.2f кг" % [hooked_fish.display_name, hooked_fish_weight])
 	bite_timer.start(bite_window_duration)
 
 
@@ -114,7 +130,8 @@ func start_bite() -> void:
 func miss_bite() -> void:
 	print("Рыба сорвалась!")
 	fishing_state = FishingState.WAITING
-	
+	hooked_fish = null
+	hooked_fish_weight = 0.0
 	var next_bite_delay := randf_range(min_bite_delay, max_bite_delay)
 	bite_timer.start(next_bite_delay)
 	
@@ -124,13 +141,14 @@ func try_hook() -> bool:
 	if fishing_state != FishingState.BITE:
 		return false
 	bite_timer.stop()
-	fishing_state = FishingState.HOOCKED
+	fishing_state = FishingState.HOOKED
 	sleeping = false
 	print("Успешная подсечка")
 	return true
 
+
 func is_fish_hooked() -> bool:
-	return fishing_state == FishingState.HOOCKED
+	return fishing_state == FishingState.HOOKED
 
 
 # Установка лески
@@ -152,26 +170,55 @@ func apply_buoyancy() -> void:
 
 
 # Функция натяжения нити
-func apply_line_tension() -> void:
-	if line_anchor == null:
+func apply_line_tension(delta: float) -> void:
+	if line_anchor == null or line_data == null:
 		current_tension = 0.0
+		overload_time = 0.0
 		return
+		
 	var distance := global_position.distance_to(line_anchor.global_position)
-	var stretch := distance - released_line_length
-	if stretch <= 0.0:
-		current_tension = 0.0
-		return
+
 	var pull_direction := global_position.direction_to(line_anchor.global_position)
-	current_tension = stretch * line_stiffness
-	var spring_force := (pull_direction * current_tension)
-	var radial_velocity := linear_velocity.project(pull_direction)
-	var damping_force := (-radial_velocity * line_damping)
-	apply_central_force(spring_force + damping_force)
+	
+	var breaking_force := line_data.breaking_strength_kg * 9.81
+	
+	# Леска начинает плавно гасить скорость незадолго до конца.
+	var cushion_start := maxf(released_line_length - end_cushion_distance, 0.0)
+	var cushion := smoothstep(cushion_start, released_line_length, distance)
+	var outward_speed := maxf(-linear_velocity.dot(pull_direction), 0.0)
+	
+	# Ограничиваем торможение, чтобы конец заброса не создавал мгновенный огромный скачок нагрузки.
+	var damping_tension := minf(outward_speed * line_damping * cushion, breaking_force * 0.65)
+	var stretch := maxf(distance - released_line_length, 0.0)
+	var maximum_stretch := maxf(released_line_length * line_data.elasticity, 0.05)
+	var elastic_stiffness := maxf(line_stiffness, breaking_force / maximum_stretch)
+	var spring_tension := stretch * elastic_stiffness
+	current_tension = spring_tension + damping_tension
+	apply_central_force(pull_direction * current_tension)
+	
+	if current_tension > breaking_force:
+		var overload_ratio := current_tension / breaking_force
+		overload_time += delta * line_break_delay
+		
+		if overload_time >= line_break_delay:
+			break_line()
+	else:
+		overload_time = maxf(overload_time - delta * 2.0, 0.0)
 
 
 func reel_in(amount: float) -> void:
 	released_line_length = maxf(minimum_line_length, released_line_length - amount)
 
+
+# Функция обрыва лески
+func break_line() -> void:
+	line_anchor = null
+	current_tension = 0.0
+	overload_time = 0.0
+	bite_timer.stop()
+	fishing_state = FishingState.FLYING
+	line_visual.hide()
+	line_broken.emit()
 
 # Отображение лески
 func setup_line_visual() -> void:
@@ -217,3 +264,24 @@ func get_tension_ratio() -> float:
 	if breaking_force <= 0.0:
 		return 0.0
 	return current_tension / breaking_force
+
+# Функция сопротивления рыбы
+func apply_fish_resistance(delta: float) -> void:
+	if not is_in_water or line_anchor == null:
+		return
+	fight_time += delta
+	var away_from_player := global_position - line_anchor.global_position
+	away_from_player.y = 0.0
+	if away_from_player.length_squared() < 0.001:
+		return
+	away_from_player = away_from_player.normalized()
+	
+	var sideways := Vector3(-away_from_player.z, 0.0, away_from_player.x)
+	var movement := sin(fight_time * 2.0)
+	var direction := (away_from_player + sideways * movement * 0.55 + Vector3.DOWN * 0.15).normalized()
+	var resistance := minf(hooked_fish_weight * fish_force_per_kg, maximum_fish_force)
+	apply_central_force(direction * resistance)
+
+
+func get_tension_force() -> float:
+	return current_tension
