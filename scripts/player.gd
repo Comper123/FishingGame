@@ -53,6 +53,7 @@ func _ready() -> void:
 	catalog.purchase_requested.connect(_buy_line)
 	catalog.setup(starter_line)
 	$HUD/GearPanel/Content/Close.pressed.connect(_close_gear)
+	pause_menu.keepnet_requested.connect(inventory_ui.open_inventory)
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	rod_lowered_rotation_x = rod_socket.rotation.x
 	catch_label.hide()
