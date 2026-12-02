@@ -1,0 +1,79 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/maps/mountain_river.gd" id="1_map"]
+[ext_resource type="Script" path="res://scripts/water_area.gd" id="2_water"]
+[ext_resource type="Texture2D" path="res://assets/environment/surface_noise.tres" id="3_noise"]
+[ext_resource type="Shader" path="res://assets/environment/cloud_sky.gdshader" id="4_sky"]
+[ext_resource type="Shader" path="res://assets/environment/mountain_ground.gdshader" id="5_land"]
+[ext_resource type="Shader" path="res://assets/environment/mountain_current.gdshader" id="6_current"]
+
+[sub_resource type="ShaderMaterial" id="Clouds"]
+shader = ExtResource("4_sky")
+shader_parameter/cloud_noise = ExtResource("3_noise")
+shader_parameter/cloud_threshold = 0.51
+shader_parameter/cloud_offset = Vector2(0.43, 0.63)
+
+[sub_resource type="Sky" id="Sky"]
+sky_material = SubResource("Clouds")
+
+[sub_resource type="Environment" id="Environment"]
+background_mode = 2
+sky = SubResource("Sky")
+ambient_light_source = 3
+ambient_light_color = Color(0.62, 0.72, 0.75, 1)
+ambient_light_energy = 0.53
+ambient_light_sky_contribution = 0.41
+fog_enabled = true
+fog_light_color = Color(0.65, 0.73, 0.75, 1)
+fog_light_energy = 0.71
+fog_density = 0.0038
+fog_sky_affect = 0.25
+
+[sub_resource type="ShaderMaterial" id="Land"]
+shader = ExtResource("5_land")
+shader_parameter/surface_noise = ExtResource("3_noise")
+
+[sub_resource type="ShaderMaterial" id="Water"]
+shader = ExtResource("6_current")
+
+[node name="MountainRiver" type="Node3D"]
+script = ExtResource("1_map")
+land_material = SubResource("Land")
+water_material = SubResource("Water")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-48, -72, 0)
+light_color = Color(1, 0.92, 0.78, 1)
+light_energy = 1.15
+shadow_enabled = true
+directional_shadow_max_distance = 145.0
+
+[node name="Terrain" type="MeshInstance3D" parent="."]
+
+[node name="TerrainBody" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TerrainBody"]
+
+[node name="Water" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+
+[node name="WaterArea" type="Area3D" parent="."]
+collision_layer = 8
+collision_mask = 4
+script = ExtResource("2_water")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WaterArea"]
+
+[node name="Scenery" type="Node3D" parent="."]
+
+[node name="Reeds" type="MultiMeshInstance3D" parent="Scenery"]
+cast_shadow = 0
+
+[node name="PlayerSpawn" type="Marker3D" parent="."]
+position = Vector3(0, 2.2, 5)
+rotation_degrees = Vector3(0, 16, 0)

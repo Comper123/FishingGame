@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://fw0yq7x77yie" path="res://scenes/ui/pause_menu.tscn" id="9_pause"]
 [ext_resource type="Script" uid="uid://mv0mh31xg1kq" path="res://scripts/ui/cast_charge_ring.gd" id="10_jej6c"]
 [ext_resource type="PackedScene" uid="uid://2ent5c5yaglk" path="res://scenes/ui/game_hud.tscn" id="11_f1ej7"]
+[ext_resource type="Script" uid="uid://b7n4kkc5f1t7a" path="res://scripts/equipment/equipment_inventory.gd" id="15_oprun"]
 [ext_resource type="PackedScene" path="res://scenes/ui/line_catalog.tscn" id="catalog"]
 [ext_resource type="Theme" uid="uid://ba6l1qsgmjec" path="res://assets/ui/graphite_theme.tres" id="gear_theme"]
 
@@ -363,3 +364,6 @@ script = ExtResource("6_tuyoq")
 
 [node name="Wallet" type="Node" parent="." unique_id=1824792146]
 script = ExtResource("8_smehm")
+
+[node name="EquipmentInventory" type="Node" parent="." unique_id=2123939069]
+script = ExtResource("15_oprun")

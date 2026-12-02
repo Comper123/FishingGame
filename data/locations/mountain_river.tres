@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="LocationData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/location_data.gd" id="1_data"]
+[ext_resource type="PackedScene" path="res://scenes/maps/mountain_river.tscn" id="2_scene"]
+[ext_resource type="Texture2D" path="res://assets/locations/mountain_river.webp" id="3_preview"]
+
+[resource]
+script = ExtResource("1_data")
+id = &"mountain_river"
+display_name = "Горная река"
+description = "Ловля с острова. Под скалами пять ям до 8 м, у болота мелководье 0,5–1,5 м."
+water_type = "Река"
+difficulty = "Средняя"
+preview = ExtResource("3_preview")
+location_scene = ExtResource("2_scene")

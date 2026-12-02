@@ -14,7 +14,8 @@ var balance: int = 0
 
 
 func _ready() -> void:
-	balance = starting_balance
+	var profile: Dictionary = (SaveManager.current_data.get("profile", {}))
+	balance = maxi(int(profile.get("money", starting_balance)), 0)
 	balance_changed.emit(balance)
 
 
@@ -52,3 +53,9 @@ func get_formatted_balance() -> String:
 func set_balance(new_balance: int) -> void:
 	balance = maxi(new_balance, 0)
 	balance_changed.emit(balance)
+
+
+func update_save_data() -> void:
+	var profile: Dictionary = (SaveManager.current_data.get("profile", {}))
+	profile["money"] = balance
+	SaveManager.current_data["profile"] = profile

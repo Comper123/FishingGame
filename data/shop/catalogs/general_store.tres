@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ShopCatalogData" format=3 uid="uid://dibyyayrfmehy"]
+
+[ext_resource type="Script" uid="uid://3gio3lc0c54s" path="res://scripts/economy/shop_offer.gd" id="1_yexkd"]
+[ext_resource type="Script" uid="uid://tvwyof1qobq4" path="res://scripts/economy/shop_catalog_data.gd" id="2_5qjwh"]
+[ext_resource type="Resource" uid="uid://bqaoc3a1ejyjf" path="res://data/shop/offers/starter_float_rod.tres" id="2_eyk3n"]
+[ext_resource type="Resource" uid="uid://1j70yqcdxan2" path="res://data/shop/offers/starter_mono_line.tres" id="3_v6wic"]
+[ext_resource type="Resource" uid="uid://dtam4jm6bd4y3" path="res://data/shop/offers/worm_pack.tres" id="4_pche4"]
+
+[resource]
+script = ExtResource("2_5qjwh")
+id = &"general_store"
+offers = Array[ExtResource("1_yexkd")]([ExtResource("2_eyk3n"), ExtResource("3_v6wic"), ExtResource("4_pche4")])
+metadata/_custom_type_script = "uid://tvwyof1qobq4"

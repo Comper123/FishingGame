@@ -6,6 +6,7 @@
 [ext_resource type="Resource" uid="uid://cv6arj0jiuae4" path="res://data/locations/forest_lake.tres" id="4_x2yvf"]
 [ext_resource type="Resource" path="res://data/locations/river_valley.tres" id="5_uhagc"]
 
+[ext_resource type="Resource" path="res://data/locations/mountain_river.tres" id="6_mountain"]
 [ext_resource type="Texture2D" path="res://assets/locations/forest_lake.webp" id="6_hero"]
 
 [sub_resource type="StyleBoxEmpty" id="Clear"]
@@ -63,7 +64,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_sl1te")
 script = ExtResource("2_fe2o3")
-locations = Array[ExtResource("3_1g8jr")]([ExtResource("4_x2yvf"), ExtResource("5_uhagc")])
+locations = Array[ExtResource("3_1g8jr")]([ExtResource("4_x2yvf"), ExtResource("5_uhagc"), ExtResource("6_mountain")])
 
 [node name="Background" type="ColorRect" parent="."]
 layout_mode = 1
@@ -185,8 +186,16 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 30
 text = "Куда поедем?"
 
-[node name="LocationsGrid" type="GridContainer" parent="SafeArea/MainLayout/ContentPanel/ContentMargin/Pages/LocationsPage"]
+[node name="LocationScroll" type="ScrollContainer" parent="SafeArea/MainLayout/ContentPanel/ContentMargin/Pages/LocationsPage"]
+custom_minimum_size = Vector2(0, 340)
 layout_mode = 2
+size_flags_vertical = 3
+follow_focus = true
+horizontal_scroll_mode = 0
+
+[node name="LocationsGrid" type="GridContainer" parent="SafeArea/MainLayout/ContentPanel/ContentMargin/Pages/LocationsPage/LocationScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
 theme_override_constants/h_separation = 14
 theme_override_constants/v_separation = 14
 columns = 2

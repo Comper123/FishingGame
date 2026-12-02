@@ -63,8 +63,6 @@ func _ready() -> void:
 	message_timer.timeout.connect(_on_message_timer_timeout)
 	inventory_ui.inventory_opened.connect(_on_inventory_opened)
 	inventory_ui.inventory_closed.connect(_on_inventory_closed)
-	if starter_line != null:
-		fishing_loadout.equip_line(starter_line)
 
 	# Готовим прогресс бар нагрузки на леску
 	var original_style := tension_bar.get_theme_stylebox("fill")
@@ -74,6 +72,9 @@ func _ready() -> void:
 		tension_fill_style = StyleBoxFlat.new()
 	tension_bar.add_theme_stylebox_override("fill", tension_fill_style)
 	tension_bar.hide()
+
+	fishing_loadout.hands_state_changed.connect(_on_hands_state_changed)
+	rod_socket.hide()
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -171,6 +172,10 @@ func _handle_game_input(event: InputEvent) -> void:
 		cast_bobber(power)
 		return
 	if event.is_action_pressed("cast") and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+		# Проверяем что удочка в руках
+		if not fishing_loadout.is_in_hands:
+			show_message("Сначала возьмите удочку в руки")
+			return
 		if current_bobber == null:
 			if pole_tip != null:
 				is_charging_cast = true
@@ -380,3 +385,8 @@ func update_rod_bend(delta: float) -> void:
 		var maximum_rod_force := maxf(rod_view.rod_data.maximum_load_kg * 9.81, 0.01)
 		load_ratio = (current_bobber.get_tension_force() / maximum_rod_force)
 	rod_view.update_bend(target_postion, load_ratio, delta)
+
+
+# Обработчик смены удочки в руке
+func _on_hands_state_changed(in_hands: bool) -> void:
+	rod_socket.visible = in_hands

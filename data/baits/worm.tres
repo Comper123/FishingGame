@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="BaitData" format=3 uid="uid://bp1g7ikuxgp33"]
+
+[ext_resource type="Script" uid="uid://uoifkad11v0q" path="res://scripts/data/bait_data.gd" id="1_as7yy"]
+
+[resource]
+script = ExtResource("1_as7yy")
+id = &"worm"
+display_name = "Червь"
+tags = Array[StringName]([&"worm", &"natural", &"bottom"])
+metadata/_custom_type_script = "uid://uoifkad11v0q"

@@ -1,8 +1,9 @@
 [gd_resource type="Resource" script_class="LocationData" format=3 uid="uid://cv6arj0jiuae4"]
 
+[ext_resource type="Resource" uid="uid://cfg2y42a8egdb" path="res://data/fisheries/forest_lake.tres" id="1_hvmwk"]
 [ext_resource type="Script" uid="uid://cvr8c3osej2vv" path="res://scripts/data/location_data.gd" id="1_nhowy"]
 [ext_resource type="PackedScene" path="res://scenes/maps/lake_01.tscn" id="1_xqhqw"]
-[ext_resource type="Texture2D" path="res://assets/locations/forest_lake.webp" id="3_preview"]
+[ext_resource type="Texture2D" uid="uid://duopolcgy13cw" path="res://assets/locations/forest_lake.webp" id="3_preview"]
 
 [resource]
 script = ExtResource("1_nhowy")
@@ -12,4 +13,5 @@ description = "Небольшое спокойное озеро с удобны�
 water_type = "Пресная вода"
 preview = ExtResource("3_preview")
 location_scene = ExtResource("1_xqhqw")
+fishery = ExtResource("1_hvmwk")
 metadata/_custom_type_script = "uid://cvr8c3osej2vv"

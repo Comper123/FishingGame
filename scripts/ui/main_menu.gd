@@ -13,7 +13,7 @@ const LOCATION_CARD_SCENE: PackedScene = preload("res://scenes/ui/components/loc
 @onready var home_page: Control = pages.get_node("HomePage")
 @onready var locations_page: Control = pages.get_node("LocationsPage")
 @onready var settings_page: Control = pages.get_node("SettingsPage")
-@onready var locations_grid: GridContainer = (locations_page.get_node("LocationsGrid"))
+@onready var locations_grid: GridContainer = locations_page.get_node("LocationScroll/LocationsGrid")
 
 
 func _ready() -> void:

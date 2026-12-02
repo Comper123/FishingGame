@@ -16,6 +16,9 @@ extends Resource
 @export_range(0, 100_000_000, 1, "or_greater")
 var price: int = 0
 
+@export_category("Прочность")
+@export_range(1.0, 100_000.0, 1.0, "or_greater") var max_durability: float = 100.0
+
 
 func get_formatted_price() -> String:
 	return "%.2f" % (price / 100.0)

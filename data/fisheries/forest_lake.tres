@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="FisheryProfile" format=3 uid="uid://cfg2y42a8egdb"]
+
+[ext_resource type="Script" uid="uid://uoifkad11v0q" path="res://scripts/data/bait_data.gd" id="1_grsnv"]
+[ext_resource type="Script" uid="uid://bdsfs3c3ba6pd" path="res://scripts/data/fish_catch_rule.gd" id="2_a6ob4"]
+[ext_resource type="Resource" uid="uid://bp1g7ikuxgp33" path="res://data/baits/worm.tres" id="2_qblsu"]
+[ext_resource type="Script" uid="uid://mgjjbttecahu" path="res://scripts/data/fishery_profile.gd" id="3_qblsu"]
+[ext_resource type="Resource" uid="uid://2vs6iipyxvq2" path="res://data/fish/crucian_carp.tres" id="4_qblsu"]
+
+[sub_resource type="Resource" id="Resource_ygx3i"]
+script = ExtResource("2_a6ob4")
+fish = ExtResource("4_qblsu")
+preferred_bait_tags = Array[StringName]([&"worm", &"natural"])
+metadata/_custom_type_script = "uid://bdsfs3c3ba6pd"
+
+[resource]
+script = ExtResource("3_qblsu")
+id = &"forest_lake"
+fish_rules = Array[ExtResource("2_a6ob4")]([SubResource("Resource_ygx3i")])
+available_baits = Array[ExtResource("1_grsnv")]([ExtResource("2_qblsu")])
+metadata/_custom_type_script = "uid://mgjjbttecahu"

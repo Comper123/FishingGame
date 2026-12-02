@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ShopOffer" format=3 uid="uid://bqaoc3a1ejyjf"]
+
+[ext_resource type="Script" uid="uid://3gio3lc0c54s" path="res://scripts/economy/shop_offer.gd" id="1_2vr8c"]
+
+[resource]
+script = ExtResource("1_2vr8c")
+id = &"starter_float_rod_offer"
+definition_id = &"starter_float_rod"
+price = 2000
+metadata/_custom_type_script = "uid://3gio3lc0c54s"

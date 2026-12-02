@@ -12,4 +12,5 @@ var difficulty: String = "Новичок"
 
 @export var preview: Texture2D
 @export var location_scene: PackedScene
+@export var fishery: FisheryProfile
 @export var unlocked: bool = true
