@@ -4,7 +4,9 @@
 
 [resource]
 script = ExtResource("1_as7yy")
-id = &"worm"
-display_name = "Червь"
 tags = Array[StringName]([&"worm", &"natural", &"bottom"])
+category = 2
+stackable = true
+max_stack_size = 100
+uses_durability = false
 metadata/_custom_type_script = "uid://uoifkad11v0q"

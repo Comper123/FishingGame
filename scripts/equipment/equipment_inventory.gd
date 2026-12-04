@@ -5,9 +5,7 @@ extends Node
 signal inventory_changed
 
 
-var rods: Array[EquipmentInstance] = []
-var lines: Array[EquipmentInstance] = []
-var baits: Dictionary = {}
+var items: Array[EquipmentInstance] = []
 
 
 func _ready() -> void:
@@ -16,59 +14,70 @@ func _ready() -> void:
 
 
 func load_from_save(data: Dictionary) -> void:
-	rods.clear()
-	lines.clear()
-	baits.clear()
-
-	var saved_rods: Array = data.get("rods", [])
-	var saved_lines: Array = data.get("lines", [])
-	var saved_baits: Dictionary = data.get("baits", {})
-
-	for item_data in saved_rods:
-		if not item_data is Dictionary: continue
-		var instance := EquipmentInstance.from_save_data(item_data)
+	items.clear()
+	var saved_items: Array = data.get("items", [])
+	for saved_item in saved_items:
+		if not saved_item is Dictionary: continue
+		var instance := EquipmentInstance.from_save_data(saved_item)
 		if instance == null: continue
-		var definition := EquipmentCatalog.get_rod(instance.definition_id)
-		if definition == null: continue
-		instance.durability = clampf(instance.durability, 0.0, definition.max_durability)
-		rods.append(instance)
-
-	for item_data in saved_lines:
-		if not item_data is Dictionary: continue
-		var instance := EquipmentInstance.from_save_data(item_data)
-		if instance == null: continue
-		var definition := EquipmentCatalog.get_line(instance.definition_id)
-		if definition == null: continue
-		instance.durability = clampf(instance.durability, 0.0, definition.max_durability)
-		lines.append(instance)
-
-	for saved_id in saved_baits:
-		var bait_id := StringName(saved_id)
-		var amount := int(saved_baits[saved_id])
-		if (EquipmentCatalog.has_bait(bait_id) and amount > 0):
-			baits[bait_id] = amount
+		var item_data := EquipmentCatalog.get_item(instance.definition_id)
+		if item_data == null: continue
+		if has_instance(instance.instance_id): continue
+		if item_data.can_stack():
+			instance.quantity = clampi(instance.quantity, 1, item_data.max_stack_size)
+			instance.durability = 0.0
+		else:
+			instance.quantity = 1
+			if item_data.uses_durability:
+				instance.durability = clampf(instance.durability, 0.0, item_data.max_durability)
+			else:
+				instance.durability = 0.0
+		items.append(instance)
 	inventory_changed.emit()
 
 
+func can_add_item(item_data: EquipmentData, amount: int = 1) -> bool:
+	if item_data == null or amount <= 0:
+		return false
+	return EquipmentCatalog.has_item(item_data.id)
+	
+
+func add_item(item_data: EquipmentData, amount: int = 1) -> bool:
+	if not can_add_item(item_data, amount):
+		return false
+	if item_data.can_stack():
+		_add_stackable(item_data, amount)
+	else:
+		for index in range(amount):
+			var instance := EquipmentInstance.create_from_data(item_data)
+			if instance == null: return false
+			items.append(instance)
+		
+	inventory_changed.emit()
+	return true
+	
+
+func _add_stackable(item_data: EquipmentData, amount: int) -> void:
+	var remaining := amount
+	#  Сначала заполняем существующие стопки
+	for instance in items:
+		if remaining <= 0: break
+		if instance.definition_id != item_data.id: continue
+		remaining = instance.add_quantity(remaining, item_data.max_stack_size)
+	# Затем создаем новые стаки
+	while remaining > 0:
+		var stack_amount := mini(remaining, item_data.max_stack_size)
+		var instance := EquipmentInstance.create_from_data(item_data, stack_amount)
+		if instance == null: return
+		items.append(instance)
+		remaining -= stack_amount
+			
+			
 func to_save_data() -> Dictionary:
-	var saved_rods: Array[Dictionary] = []
-	var saved_lines: Array[Dictionary] = []
-	var saved_baits: Dictionary = {}
-
-	for instance in rods:
-		saved_rods.append(instance.to_save_data())
-
-	for instance in lines:
-		saved_lines.append(instance.to_save_data())
-
-	for bait_id in baits:
-		saved_baits[String(bait_id)] = int(baits[bait_id])
-
-	return {
-		"rods": saved_rods,
-		"lines": saved_lines,
-		"baits": saved_baits
-	}
+	var saved_items: Array[Dictionary] = []
+	for instance in items:
+		saved_items.append(instance.to_save_data())
+	return {"items": saved_items}
 
 
 # Запись состояния в SaveManager
@@ -76,43 +85,39 @@ func update_save_data() -> void:
 	SaveManager.current_data["inventory"] = to_save_data()
 
 
-func add_rod(instance: EquipmentInstance) -> bool:
-	if instance == null: return false
-	if EquipmentCatalog.get_rod(instance.definition_id) == null: return false
-	if has_instance(instance.instance_id): return false
+func get_instance(instance_id: String) -> EquipmentInstance:
+	for instance in items:
+		if instance.instance_id == instance_id:
+			return instance
+	return null
+	
 
-	rods.append(instance)
-	inventory_changed.emit()
-	return true
-
-
-func add_line(instance: EquipmentInstance) -> bool:
-	if instance == null: return false
-	if EquipmentCatalog.get_line(instance.definition_id) == null: return false
-	if has_instance(instance.instance_id): return false
-
-	lines.append(instance)
-	inventory_changed.emit()
-	return true
-
-
-func add_bait(bait_id: StringName, amount: int) -> bool:
-	if not EquipmentCatalog.has_bait(bait_id): return false
-	if amount <= 0: return false
-
-	baits[bait_id] = int(baits.get(bait_id, 0)) + amount
-	inventory_changed.emit()
-	return true
-
-
-# Проверка уникальности
 func has_instance(instance_id: String) -> bool:
-	for instance in rods:
-		if instance.instance_id == instance_id:
-			return true
+	return get_instance(instance_id) != null
 
-	for instance in lines:
-		if instance.instance_id == instance_id:
-			return true
 
-	return false
+func remove_item(instance_id: String, amount: int = 1) -> bool:
+	var instance := get_instance(instance_id)
+	if instance == null: return false
+	if not instance.remove_quantity(amount): return false
+	if instance.is_empty():
+		items.erase(instance)
+	inventory_changed.emit()
+	return true
+
+
+func get_items_by_category(category: EquipmentData.Category) -> Array[EquipmentInstance]:
+	var result: Array[EquipmentInstance] = []
+	for instance in items:
+		var item_data := EquipmentCatalog.get_item(instance.definition_id)
+		if item_data != null and item_data.category == category:
+			result.append(instance)
+	return result
+
+
+func get_total_quantity(definition_id: StringName) -> int:
+	var total := 0
+	for instance in items:
+		if instance.definition_id == definition_id:
+			total += instance.quantity
+	return total

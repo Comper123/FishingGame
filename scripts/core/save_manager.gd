@@ -2,7 +2,7 @@ extends Node
 
 
 const SAVE_PATH := "user://savegame.json"
-const SAVE_VERSION := 1
+const SAVE_VERSION := 2
 
 var current_data: Dictionary = {}
 
@@ -24,9 +24,7 @@ func create_default_save() -> Dictionary:
 			"current_xp": 0
 		},
 		"inventory": {
-			"rods": [],
-			"lines": [],
-			"baits": {}
+			"items": []
 		},
 		"loadout": {
 			"rod_instance_id": "",
@@ -69,4 +67,10 @@ func load_game() -> Dictionary:
 	if not json.data is Dictionary:
 		push_error("Сохранение имеет неверный формат")
 		return create_default_save()
-	return json.data
+	var loaded_data := json.data as Dictionary
+	var loaded_version := int(loaded_data.get("version", 0))
+	if loaded_version != SAVE_VERSION:
+		var default_data := create_default_save()
+		save_game(default_data)
+		return default_data
+	return loaded_data

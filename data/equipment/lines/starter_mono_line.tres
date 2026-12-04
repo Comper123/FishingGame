@@ -9,5 +9,7 @@ id = &"starter_mono_line"
 display_name = "Стартовая монофильная леска"
 description = "Простая леска для начинающего рыболова."
 icon = ExtResource("1_3hs6o")
+category = 1
 price = 350
+max_durability = 40.0
 metadata/_custom_type_script = "uid://cyqfptlg22jjm"

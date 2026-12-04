@@ -1,0 +1,86 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/fish_model_viewer.gd" id="1_viewer"]
+[ext_resource type="PackedScene" path="res://assets/fish/models/perch.glb" id="2_perch"]
+
+[sub_resource type="Environment" id="Environment_preview"]
+background_mode = 1
+background_color = Color(0.018, 0.027, 0.03, 1)
+ambient_light_source = 3
+ambient_light_color = Color(0.48, 0.58, 0.52, 1)
+ambient_light_energy = 0.7
+tonemap_mode = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_instructions"]
+bg_color = Color(0.025, 0.04, 0.045, 0.88)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.21, 0.46, 0.37, 0.8)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+content_margin_left = 14.0
+content_margin_top = 10.0
+content_margin_right = 14.0
+content_margin_bottom = 10.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_title"]
+font_size = 24
+font_color = Color(0.88, 0.96, 0.91, 1)
+outline_size = 4
+outline_color = Color(0, 0, 0, 0.7)
+
+[sub_resource type="LabelSettings" id="LabelSettings_help"]
+font_size = 15
+font_color = Color(0.65, 0.78, 0.71, 1)
+
+[node name="PerchModelViewer" type="Node3D"]
+script = ExtResource("1_viewer")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_preview")
+
+[node name="KeyLight" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-32, -38, 0)
+light_color = Color(1, 0.88, 0.68, 1)
+light_energy = 1.25
+shadow_enabled = true
+
+[node name="FillLight" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(28, 142, 8)
+light_color = Color(0.42, 0.62, 0.75, 1)
+light_energy = 0.7
+
+[node name="FishPivot" type="Node3D" parent="."]
+
+[node name="Perch" parent="FishPivot" instance=ExtResource("2_perch")]
+
+[node name="PreviewCamera" type="Camera3D" parent="."]
+position = Vector3(0, 0.015, 0.72)
+current = true
+fov = 38.0
+
+[node name="Interface" type="CanvasLayer" parent="."]
+
+[node name="Title" type="Label" parent="Interface"]
+offset_left = 24.0
+offset_top = 20.0
+offset_right = 250.0
+offset_bottom = 55.0
+text = "Окунь — 3D-прототип"
+label_settings = SubResource("LabelSettings_title")
+
+[node name="Instructions" type="PanelContainer" parent="Interface"]
+offset_left = 24.0
+offset_top = 66.0
+offset_right = 390.0
+offset_bottom = 126.0
+theme_override_styles/panel = SubResource("StyleBox_instructions")
+
+[node name="Text" type="Label" parent="Interface/Instructions"]
+layout_mode = 2
+text = "ЛКМ — вращение  •  Колесо — масштаб\nПКМ — сброс  •  Пробел — автовращение"
+label_settings = SubResource("LabelSettings_help")

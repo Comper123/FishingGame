@@ -1,8 +1,6 @@
 class_name BaitData
-extends Resource
+extends EquipmentData
 
 
-@export var id: StringName
-@export var display_name: String = ""
-@export var icon: Texture2D
+@export_category("Характеристики наживки")
 @export var tags: Array[StringName] = []
