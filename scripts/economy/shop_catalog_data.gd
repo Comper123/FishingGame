@@ -25,11 +25,5 @@ func get_available_offers(player_level: int) -> Array[ShopOffer]:
 
 
 func is_definition_available(offer: ShopOffer) -> bool:
-	match offer.item_kind:
-		ShopOffer.ItemKind.ROD:
-			return EquipmentCatalog.has_rod(offer.definition_id)
-		ShopOffer.ItemKind.LINE:
-			return EquipmentCatalog.has_line(offer.definition_id)
-		ShopOffer.ItemKind.BAIT:
-			return EquipmentCatalog.has_bait(offer.definition_id)
-	return false
+	if offer == null: return false
+	return EquipmentCatalog.has_item(offer.definition_id)

@@ -5,8 +5,8 @@
 [resource]
 script = ExtResource("1_8b8rk")
 id = &"worm_pack"
-item_kind = 2
 definition_id = &"worm"
 price = 100
 units_per_pack = 10
+pack_options = Array[int]([1, 3, 5])
 metadata/_custom_type_script = "uid://3gio3lc0c54s"

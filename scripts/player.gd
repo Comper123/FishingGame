@@ -17,6 +17,7 @@ var cast_charge := 0.0
 @export var cast_line_length: float = 15.0                          # длина вымотанной лески
 @export var starter_line: LineData                                  # леска
 @onready var fishing_loadout: FishingLoadout = ($FishingLoadout)    # актуальный комплект для ловли в руках
+@onready var equipment_inventory: EquipmentInventory = ($EquipmentInventory)
 
 @onready var camera_pivot: Node3D = $CameraPivot
 @onready var cast_origin: Marker3D = $CameraPivot/CastOrigin
@@ -59,6 +60,7 @@ func _ready() -> void:
 	pause_menu.keepnet_requested.connect(inventory_ui.open_inventory)
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	rod_lowered_rotation_x = rod_socket.rotation.x
+	fishing_loadout.setup(equipment_inventory)
 	catch_label.hide()
 	message_timer.timeout.connect(_on_message_timer_timeout)
 	inventory_ui.inventory_opened.connect(_on_inventory_opened)
@@ -118,8 +120,9 @@ func _open_gear(as_shop: bool) -> void:
 
 func _refresh_gear() -> void:
 	$HUD/GearPanel/Content/Title.text = "Рыболовный магазин" if shopping else "Инвентарь"
-	var equipped := fishing_loadout.line.display_name if fishing_loadout.has_line() else "Нет лески"
-	$HUD/GearPanel/Content/Details.text = "Оснащение: %s\nЗапасных лесок: %d\nСеребро: %s" % [equipped, spare_lines, wallet.get_formatted_balance()]
+	var equipped_line := (fishing_loadout.get_equipped_data(EquipmentData.Category.LINE) as LineData)
+	var equipped_name := (equipped_line.display_name if equipped_line != null else "Нет лески")
+	$HUD/GearPanel/Content/Details.text = "Оснащение: %s\nЗапасных лесок: %d\nСеребро: %s" % [equipped_name, spare_lines, wallet.get_formatted_balance()]
 	catalog.visible = shopping
 	if shopping:
 		$HUD/GearPanel/Content/Details.text = "Баланс   %s серебра     ·     В запасе   %d" % [wallet.get_formatted_balance(), spare_lines]
@@ -254,7 +257,8 @@ func cast_bobber(power: float = 1.0) -> void:
 		push_warning("Bobber Scene не назначена")
 		return
 	
-	if not fishing_loadout.has_line():
+	var equipped_line := (fishing_loadout.get_equipped_data(EquipmentData.Category.LINE) as LineData)
+	if equipped_line == null:
 		show_message("Сначала установите леску")
 		return
 		
@@ -267,7 +271,7 @@ func cast_bobber(power: float = 1.0) -> void:
 		anchor = pole_tip
 		line_length = pole_line_length
 	current_bobber.global_position = anchor.global_position
-	current_bobber.setup_line(anchor, fishing_loadout.line, line_length)
+	current_bobber.setup_line(anchor, equipped_line, line_length)
 	current_bobber.global_rotation = cast_origin.global_rotation
 	var forward := -cast_origin.global_basis.z
 	var impulse := forward * cast_force + Vector3.UP * cast_upward_force

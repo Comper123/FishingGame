@@ -2,7 +2,7 @@ extends Node
 
 
 const SAVE_PATH := "user://savegame.json"
-const SAVE_VERSION := 2
+const SAVE_VERSION := 3
 
 var current_data: Dictionary = {}
 
@@ -27,9 +27,7 @@ func create_default_save() -> Dictionary:
 			"items": []
 		},
 		"loadout": {
-			"rod_instance_id": "",
-			"line_instance_id": "",
-			"bait_id": ""
+			"equipped": {}
 		}
 	}
 

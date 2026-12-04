@@ -36,11 +36,26 @@ var price: int = 0
 func get_formatted_price() -> String:
 	return "%.2f" % (price / 100.0)
 
+
 func can_stack() -> bool:
 	return stackable and max_stack_size > 1
 
-func get_initial_durability() -> float:
-	if not uses_durability:
-		return 0.0
 
+func get_initial_durability() -> float:
+	if not uses_durability: return 0.0
 	return max_durability
+
+
+func get_category_name() -> String:
+	match Category:
+		Category.ROD: return "Удилище"
+		Category.LINE: return "Леска"
+		Category.BAIT: return "Наживка"
+		Category.HOOK: return "Крючок"
+		Category.FLOAT: return "Поплавок"
+		Category.REEL: return "Катушка"
+	return "Предмет"
+
+
+func get_specs_text() -> String:
+	return description
